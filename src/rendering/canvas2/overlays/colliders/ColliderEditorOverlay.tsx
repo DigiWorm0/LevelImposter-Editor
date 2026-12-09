@@ -35,6 +35,7 @@ export default function ColliderEditorOverlay() {
 
     const strokeGraphicsRef = React.useRef<Graphics>(null);
     const fillGraphicsRef = React.useRef<Graphics>(null);
+    const previewPointsRef = React.useRef<Map<number, LICollider["points"][number]>>(new Map());
 
     const selectIndex = (index: number, operation: SelectOperation) => {
         if (operation === "set") {
@@ -86,21 +87,31 @@ export default function ColliderEditorOverlay() {
                     collider={collider}
                     point={point}
 
-                    onUpdatePoint={(p) => executeCommand(moveColliderPoint(index, p))}
+                    onUpdatePoint={(p) => {
+                        executeCommand(moveColliderPoint(index, p));
+                        previewPointsRef.current.delete(index);
+                    }}
 
                     onSelectPoint={(operation) => selectIndex(index, operation)}
 
                     onRemovePoint={() => executeCommand(deleteColliderPoint(index))}
 
-                    onForceRedraw={() => {
+                    onForceRedraw={(draggedPoint) => {
                         // Check if the graphics references are set
                         if (!strokeGraphicsRef.current ||
                             !fillGraphicsRef.current)
                             return;
 
-                        // Redraw the colliders
-                        drawCollider(strokeGraphicsRef.current, collider, mapElementRef, false);
-                        drawCollider(fillGraphicsRef.current, collider, mapElementRef, true);
+                        // Redraw using a preview copy; collider points may be frozen state data.
+                        previewPointsRef.current.set(index, draggedPoint);
+                        const previewCollider = {
+                            ...collider,
+                            points: collider.points.map((point, pointIndex) =>
+                                previewPointsRef.current.get(pointIndex) ?? point
+                            )
+                        };
+                        drawCollider(strokeGraphicsRef.current, previewCollider, mapElementRef, false);
+                        drawCollider(fillGraphicsRef.current, previewCollider, mapElementRef, true);
                     }}
                 />
             ))}

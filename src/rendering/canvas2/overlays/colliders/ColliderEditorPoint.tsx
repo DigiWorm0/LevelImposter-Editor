@@ -22,7 +22,7 @@ export interface ColliderEditorPointProps {
     onUpdatePoint: (point: Vector2) => void;
     onSelectPoint: (operation: SelectOperation) => void;
 
-    onForceRedraw: () => void;
+    onForceRedraw: (point: Vector2) => void;
 }
 
 export default function ColliderEditorPoint(props: ColliderEditorPointProps) {
@@ -32,6 +32,7 @@ export default function ColliderEditorPoint(props: ColliderEditorPointProps) {
         isGridSnapEnabled
     } = useAtomValue(settingsAtom);
     const [isHovering, setIsHovering] = React.useState(false);
+    const draggedPointRef = React.useRef<Vector2>({...props.point});
 
     const selectedElementID = useAtomValue(selectedElementIDAtom);
     const mapElementRef = useMapElementRef(selectedElementID);
@@ -83,15 +84,15 @@ export default function ColliderEditorPoint(props: ColliderEditorPointProps) {
                 if (!isTarget)
                     return;
 
+                draggedPointRef.current = {...point};
                 props.onSelectPoint(getSelectOperationFromEvent(e.pointerEvent, selected, true));
             }}
             onDragMove={(e) => {
                 const reverseTransformedPoint = getReverseTransformedPoint({x: e.x, y: e.y});
-                point.x = reverseTransformedPoint.x;
-                point.y = reverseTransformedPoint.y;
-                props.onForceRedraw();
+                draggedPointRef.current = reverseTransformedPoint;
+                props.onForceRedraw(reverseTransformedPoint);
             }}
-            onDragEnd={() => props.onUpdatePoint({...point})}
+            onDragEnd={() => props.onUpdatePoint({...draggedPointRef.current})}
         >
             <pixiGraphics
                 eventMode={"static"}
