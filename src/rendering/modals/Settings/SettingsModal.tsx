@@ -126,6 +126,15 @@ export default function SettingsModal(props: SettingsModalProps) {
                     stepSize={1}
                     label={"px"}
                 />
+                <SettingsNumericInput
+                    disabled={!settings.showConnectionArrows}
+                    name={t("settings.interface.connectionArrowOffset")}
+                    prop="connectionArrowOffset"
+                    icon={<ImportExport/>}
+                    min={0}
+                    stepSize={1}
+                    label={"px"}
+                />
             </Box>
             <SettingsSwitchInput
                 name={t("settings.interface.audioDownmix")}

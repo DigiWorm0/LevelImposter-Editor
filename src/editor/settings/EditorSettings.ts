@@ -24,6 +24,7 @@ export interface EditorSettings {
     showConnectionArrows: boolean;
     connectionArrowHeadSize: number;
     connectionArrowWidth: number;
+    connectionArrowOffset: number;
     hideGroups?: boolean;
 }
 
@@ -53,5 +54,6 @@ export const DefaultEditorSettings: EditorSettings = {
     showConnectionArrows: true,
     connectionArrowHeadSize: 10,
     connectionArrowWidth: 6,
+    connectionArrowOffset: 6,
     hideGroups: false
 };

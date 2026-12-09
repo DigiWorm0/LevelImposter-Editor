@@ -929,6 +929,7 @@
       "showConnectionArrows": "Show Connection Arrows",
       "connectionArrowHeadSize": "Arrow Size",
       "connectionArrowWidth": "Arrow Width",
+      "connectionArrowOffset": "Arrow Overlay Offset",
       "autoEncodeToDDS": "Auto-Encode Sprites to DDS",
       "autoConvertGIFToAnimation": "Auto-Convert GIFs to Sprite Animations",
       "errorAutoEncodeToDDS": "PNG/JPEG sprites will result in worse performance compared to DDS format.",
