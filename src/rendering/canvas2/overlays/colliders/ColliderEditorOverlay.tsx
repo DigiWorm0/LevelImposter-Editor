@@ -9,6 +9,7 @@ import {selectedColliderAtom, selectedColliderPointIndicesAtom} from "@editor/se
 import executeCommand from "../../../../editor/history/executeCommand";
 import {moveColliderPoint} from "@editor/document/elements/colliders/moveColliderPoint";
 import {deleteColliderPoint} from "@editor/document/elements/colliders/deleteColliderPoint";
+import {splitColliderAtPoint} from "@editor/document/elements/colliders/splitColliderAtPoint";
 import {insertColliderPointAtMouse} from "@editor/document/elements/colliders/insertColliderPointAtMouse";
 import {selectedElementIDAtom} from "@editor/selection/stores/elementSelectionStore";
 import {SelectOperation} from "@editor/selection/selectElementID";
@@ -94,7 +95,9 @@ export default function ColliderEditorOverlay() {
 
                     onSelectPoint={(operation) => selectIndex(index, operation)}
 
-                    onRemovePoint={() => executeCommand(deleteColliderPoint(index))}
+                    onRemovePoint={(split) => executeCommand(
+                        split ? splitColliderAtPoint(index) : deleteColliderPoint(index)
+                    )}
 
                     onForceRedraw={(draggedPoint) => {
                         // Check if the graphics references are set

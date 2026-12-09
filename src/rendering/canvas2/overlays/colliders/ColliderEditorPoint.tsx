@@ -18,7 +18,7 @@ export interface ColliderEditorPointProps {
     collider: LICollider;
     point: Vector2;
 
-    onRemovePoint: () => void;
+    onRemovePoint: (split: boolean) => void;
     onUpdatePoint: (point: Vector2) => void;
     onSelectPoint: (operation: SelectOperation) => void;
 
@@ -73,9 +73,9 @@ export default function ColliderEditorPoint(props: ColliderEditorPointProps) {
             gridSnapResolution={isGridSnapEnabled ? gridSnapResolution * UNITY_SCALE : undefined}
 
             onClick={(e) => {
-                // Right click to delete point
+                // Shift + right click deletes the point and splits the collider.
                 if (e.pointerEvent?.button === 2)
-                    props.onRemovePoint();
+                    props.onRemovePoint(Boolean(e.pointerEvent.ctrlKey));
                 else
                     props.onSelectPoint(getSelectOperationFromEvent(e.pointerEvent));
             }}
