@@ -4,12 +4,11 @@ import MapElementError from "./MapElementError";
 import ErrorBoundary from "../../utils/ErrorBoundary";
 
 export default function MapElementsRenderer() {
-    // TODO: Replace w/ scenes
-    const orphanElementIDs = useElementChildIDs(undefined);
+    const rootElementIDs = useElementChildIDs(undefined);
 
     return (
         <pixiContainer>
-            {orphanElementIDs.map(id => (
+            {rootElementIDs.map(id => (
                 <ErrorBoundary
                     key={id}
                     fallback={<MapElementError elementID={id}/>}

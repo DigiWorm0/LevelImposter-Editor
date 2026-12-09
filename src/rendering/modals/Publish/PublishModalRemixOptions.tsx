@@ -4,10 +4,11 @@ import {useTranslation} from "react-i18next";
 import React from "react";
 import {atom, useAtom, useAtomValue} from "jotai";
 import {currentUserAtom, publishRemixIDAtom} from "@editor/firebase/publish/publishStore";
-import {docPropertiesAtom} from "@editor/document/documentStore";
+import {docIDAtom, docPropertiesAtom} from "@editor/document/documentStore";
 import GUID from "@shared/types/GUID";
 import {mapInfoFromIDAtomFamily} from "@editor/firebase/getMapInfoFromID";
 import {unwrap} from "jotai/utils";
+import {readProperty} from "@editor/document/properties/readProperty";
 
 export default function PublishModalRemixOptions() {
     const remixOptions = useAtomValue(unwrap(mapRemixOptionsAtom));
@@ -60,17 +61,19 @@ export default function PublishModalRemixOptions() {
 
 const mapRemixOptionsAtom = atom((get) => {
     const docProperties = get(docPropertiesAtom);
+    const mapID = get(docIDAtom);
     const userID = get(currentUserAtom)?.uid;
+    const authorID = readProperty(docProperties, "authorID");
+    const remixOf = readProperty(docProperties, "remixOf");
     let mapIDs: GUID[] = [];
 
     // If I'm not the owner, remix this map
-    if (docProperties.id &&
-        docProperties.authorID !== userID)
-        mapIDs.push(docProperties.id);
+    if (mapID && authorID !== userID)
+        mapIDs.push(mapID);
 
     // If this map is a remix, remix the original map
-    if (docProperties.remixOf)
-        mapIDs.push(docProperties.remixOf);
+    if (remixOf)
+        mapIDs.push(remixOf);
 
     mapIDs = mapIDs.filter((id, i) => mapIDs.indexOf(id) === i);
 

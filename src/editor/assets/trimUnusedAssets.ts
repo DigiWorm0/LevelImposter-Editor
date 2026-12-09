@@ -1,7 +1,7 @@
 import {deleteAsset} from "./deleteAsset";
 import store from "../../shared/store";
 import {allAssetsAtom} from "./assetsStore";
-import {docSpriteAtlasesAtom, documentAtom} from "../document/documentStore";
+import {documentAtom} from "../document/documentStore";
 import {readProperty} from "@editor/document/properties/readProperty";
 
 export const trimUnusedAssets = () => {
@@ -19,15 +19,6 @@ export const trimUnusedAssets = () => {
     ).flat() || [];
 
     const usedAssetIDs = [...spriteIDs, ...meetingSpriteIDs, ...minigameIDs, ...soundIDs, ...animationSpriteIDs];
-
-    // Remove Unused Sprite Atlases
-    // TODO: FIX ME!!!
-    // map.spriteAtlases = map.spriteAtlases?.filter((a) => usedAssetIDs.includes(a.id));
-
-    // Add Sprite Atlas Asset IDs to Used IDs
-    const spriteAtlases = store.get(docSpriteAtlasesAtom);
-    const spriteAtlasAssetIDs = Object.values(spriteAtlases).map((a) => a.assetID);
-    usedAssetIDs.push(...spriteAtlasAssetIDs);
 
     // Delete Unused Assets
     const allAssets = store.get(allAssetsAtom);

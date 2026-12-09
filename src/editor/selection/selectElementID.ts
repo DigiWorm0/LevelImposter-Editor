@@ -3,8 +3,9 @@ import store from "../../shared/store";
 import {selectedElementIDsAtom} from "./stores/elementSelectionStore";
 
 
-import {elementAtomFamily} from "@editor/document/elements/useElement";
 import {deselectAll} from "@editor/selection/deselectAll";
+import {getElementParentID} from "@editor/document/elements/getElementParentID";
+import {documentAtom} from "@editor/document/documentStore";
 
 /**
  * @description Operation to perform when selecting an item within a set.
@@ -56,17 +57,20 @@ const selectElementID = (
     // Remove any children IDs from the selection
     // TODO: Remove this when we have a better way to drag children of selected elements
     const getParentInSelection = (id: MaybeGUID) => {
-        // Get the current element
-        const element = store.get(elementAtomFamily(id));
-        if (!element)
+        if (!id)
+            return;
+
+        const document = store.get(documentAtom);
+        const parentID = getElementParentID(document, id);
+        if (!parentID)
             return;
 
         // Check if this element's parent ID is in the new selection
-        if (element.parentID && selectedIDs.includes(element.parentID))
+        if (selectedIDs.includes(parentID))
             return true;
 
         // Recursively check parent IDs
-        return getParentInSelection(element.parentID);
+        return getParentInSelection(parentID);
     };
 
     selectedIDs = selectedIDs.filter((id) => !getParentInSelection(id));

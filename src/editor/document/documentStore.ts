@@ -6,6 +6,7 @@ export const documentAtom = atom<MapDocument>(createNewMapDocument());
 export const isDocSavedAtom = atom(true);
 
 // Computed Atoms
+export const docIDAtom = atom((get) => get(documentAtom).id);
 export const docNameAtom = atom((get) => get(documentAtom).name);
 export const docElementsAtom = atom((get) => get(documentAtom).elements);
 export const docPropertiesAtom = atom((get) => get(documentAtom).properties);

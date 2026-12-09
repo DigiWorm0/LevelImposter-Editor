@@ -24,12 +24,14 @@ export default function AddObjectModal(props: AddObjectModalProps) {
             id: generateGUID(),
             name: t(`au.${type}`) || type,
             type,
-            x: 0,
-            y: 0,
-            z: 0,
-            xScale: 1,
-            yScale: 1,
-            rotation: 0,
+            transform: {
+                x: 0,
+                y: 0,
+                z: 0,
+                xScale: 1,
+                yScale: 1,
+                rotation: 0
+            },
             childrenIDs: [],
             properties: {}
         }));

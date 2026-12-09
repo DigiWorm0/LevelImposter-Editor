@@ -1,11 +1,11 @@
 import {MapDocument} from "@editor/document/types/MapDocument";
-import {EmptyGUID} from "@/shared/types/GUID";
+import {EmptyGUID, generateGUID} from "@/shared/types/GUID";
 
 export const DefaultMapDocument: MapDocument = {
+    id: EmptyGUID,
     name: "New Map",
     properties: {},
     elements: {},
-    spriteAtlases: {},
     scenes: {
         [EmptyGUID]: {
             id: EmptyGUID,
@@ -20,5 +20,8 @@ export const DefaultMapDocument: MapDocument = {
  * (Ensures that a new object is created each time to avoid shared references.)
  */
 export const createNewMapDocument = (): MapDocument => {
-    return JSON.parse(JSON.stringify(DefaultMapDocument));
+    return {
+        ...JSON.parse(JSON.stringify(DefaultMapDocument)),
+        id: generateGUID()
+    };
 };

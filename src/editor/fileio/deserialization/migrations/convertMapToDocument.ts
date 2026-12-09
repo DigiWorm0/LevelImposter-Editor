@@ -12,7 +12,9 @@ export const convertMapToDocument = (map: LIMap): MapDocument => {
             [EmptyGUID]: {
                 id: EmptyGUID,
                 name: map.name,
-                childrenIDs: map.elements.filter(e => e.parentID === null).map(e => e.id)
+                childrenIDs: map.elements
+                    .filter(e => e.parentID == null || e.parentID === EmptyGUID)
+                    .map(e => e.id)
             }
         },
         properties: {
@@ -24,7 +26,6 @@ export const convertMapToDocument = (map: LIMap): MapDocument => {
             remixOf: map.remixOf,
             mapTarget: map.mapTarget,
             isPublic: map.isPublic,
-            spriteAtlases: Object.fromEntries(map.spriteAtlases?.map(a => [a.id, a]) ?? []),
         }
     };
 };

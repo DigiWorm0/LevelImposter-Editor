@@ -1,9 +1,9 @@
 import {MaybeGUID} from "@shared/types/GUID";
 import {draggingElementIDAtom} from "@/rendering/scenegraph/useDraggingElementID";
-import {elementChildIDsAtomFamily} from "@editor/document/elements/useElementChildIDs";
 import {selectedElementIDsAtom} from "@editor/selection/stores/elementSelectionStore";
 import executeCommand from "@editor/history/executeCommand";
 import primaryStore from "@shared/store";
+import {moveElementToParent} from "@editor/document/elements/moveElementToParent";
 
 /**
  * Handle dragging and dropping an element in the scene graph.
@@ -20,33 +20,13 @@ export default function handleSceneGraphDrop(targetElementID: MaybeGUID) {
     // If multiple elements are selected, and the dragging element is one of them,
     // we will move all selected elements under the target element
     const isDraggingElementSelected = selectedElementIDs.includes(draggingElementID);
-    let elementIDsToMove = isDraggingElementSelected ? selectedElementIDs : [draggingElementID];
+    const elementIDsToMove = isDraggingElementSelected ? selectedElementIDs : [draggingElementID];
 
-    // If target is a child of any element being moved, do nothing to avoid circular hierarchy
-    // (Recursive check)
-    function isTargetChildOfElement(elementID: MaybeGUID): boolean {
+    if (elementIDsToMove.length === 0)
+        return;
 
-        // Base case: if elementID matches targetElementID
-        if (targetElementID === elementID)
-            return true;
-
-        // Get children of the element
-        const childIDs = primaryStore.get(elementChildIDsAtomFamily(elementID));
-        for (const childID of childIDs) {
-            if (isTargetChildOfElement(childID))
-                return true;
-        }
-
-        return false;
-    }
-
-    elementIDsToMove = elementIDsToMove.filter(id => !isTargetChildOfElement(id));
-
-    // Move each element under the target element
     executeCommand(map => {
-        if (!targetElementID)
-            return;
-
-        map.elements[targetElementID].childrenIDs.push(...elementIDsToMove);
+        for (const elementID of elementIDsToMove)
+            moveElementToParent(elementID, targetElementID)(map);
     });
 }

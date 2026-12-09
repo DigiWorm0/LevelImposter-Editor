@@ -21,13 +21,14 @@ export default function AddLayerButton(props: AddLayerButtonProps) {
             name: t("layer.new"),
             type: "util-layer",
             childrenIDs: [],
-            x: 0,
-            y: 0,
-            z: 0,
-            // z: Number.MAX_SAFE_INTEGER,
-            xScale: 1,
-            yScale: 1,
-            rotation: 0,
+            transform: {
+                x: 0,
+                y: 0,
+                z: 0,
+                xScale: 1,
+                yScale: 1,
+                rotation: 0
+            },
 
             properties: {}
         }));

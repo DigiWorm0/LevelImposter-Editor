@@ -12,7 +12,7 @@ import {
 } from "@editor/firebase/publish/publishStore";
 import {documentAtom} from "@editor/document/documentStore";
 import {MapDocument} from "@editor/document/types/MapDocument";
-import {EmptyGUID, generateGUID} from "@/shared/types/GUID";
+import {generateGUID} from "@/shared/types/GUID";
 import {PropertiesTable} from "@editor/document/properties/PropertiesTable";
 import {readProperty} from "@editor/document/properties/readProperty";
 
@@ -35,14 +35,14 @@ export const publishMap = async (onProgress: (percent: number) => void) => {
     await uploadMapFile(modifiedMap, onProgress);
     if (thumbnail)
         modifiedMap.properties.thumbnailURL = await uploadMapThumbnail(
-            readProperty(modifiedMap.properties, "id") ?? EmptyGUID,
+            modifiedMap.id,
             thumbnail,
             onProgress
         );
 
     // Post Metadata
     await postMapMetadata(modifiedMap);
-    return readProperty(modifiedMap.properties, "id") ?? EmptyGUID;
+    return modifiedMap.id;
 };
 
 const checkUserPermissions = () => {
@@ -102,7 +102,7 @@ const uploadMapFile = async (
     if (!user)
         throw new Error("User not logged in");
 
-    const mapStorageRef = ref(storage, `maps/${user.uid}/${readProperty(map.properties, "id") ?? EmptyGUID}.lim2`);
+    const mapStorageRef = ref(storage, `maps/${user.uid}/${map.id}.lim2`);
     const mapBytes = await serializeCompressedLIMFile(map);
     await uploadFileToStorage(mapStorageRef, mapBytes, onProgress);
 };

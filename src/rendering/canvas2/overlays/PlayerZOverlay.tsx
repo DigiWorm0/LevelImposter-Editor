@@ -16,7 +16,7 @@ export default function PlayerZOverlay(props: PlayerZOverlayProps) {
     const sprite = useElementSprite(props.elementID);
     const playerSprite = useTextureOfType("util-dummy");
 
-    const zPosition = element?.z ?? 0;
+    const zPosition = element?.transform.z ?? 0;
     const outOfBounds = Math.abs(zPosition - PLAYER_POS) > 0.1;
     const lineY = (zPosition - PLAYER_POS) * -1000;
     const width = sprite?.width ?? UNITY_SCALE;

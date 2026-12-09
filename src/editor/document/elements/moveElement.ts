@@ -4,6 +4,6 @@ import {EditorCommand} from "../../history/executeCommand";
 
 export const moveElement = (id: GUID, newPosition: Vector2): EditorCommand => map => {
     const element = map.elements[id];
-    element.x = newPosition.x;
-    element.y = newPosition.y;
+    element.transform.x = newPosition.x;
+    element.transform.y = newPosition.y;
 };

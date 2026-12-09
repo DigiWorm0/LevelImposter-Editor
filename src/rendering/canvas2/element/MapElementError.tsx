@@ -8,8 +8,8 @@ export interface SelectedObjectErrorProps {
 
 export default function MapElementError(props: SelectedObjectErrorProps) {
     const elem = useElement(props.elementID);
-    const x = (elem?.x ?? 0) * UNITY_SCALE;
-    const y = (elem?.y ?? 0) * -UNITY_SCALE;
+    const x = (elem?.transform.x ?? 0) * UNITY_SCALE;
+    const y = (elem?.transform.y ?? 0) * -UNITY_SCALE;
 
     return (
         <>

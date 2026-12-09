@@ -1,6 +1,6 @@
 import {atom, useAtomValue} from "jotai";
 import {atomFamily} from "jotai/utils";
-import GUID, {MaybeGUID} from "@shared/types/GUID";
+import GUID, {EmptyGUID, MaybeGUID} from "@shared/types/GUID";
 import compareArrays from "@shared/utils/compareArrays";
 
 import {documentAtom} from "@editor/document/documentStore";
@@ -10,10 +10,10 @@ export const elementChildIDsAtomFamily = atomFamily((id: MaybeGUID) => {
     return atom(
         (get) => {
             const currentDocument = get(documentAtom);
-            const allElements = Object.values(currentDocument.elements);
-            const filteredValues = allElements
-                .filter(elem => elem.parentID === id)
-                .map((elem) => elem.id);
+            const parentID = id ?? EmptyGUID;
+            const filteredValues = currentDocument.elements[parentID]?.childrenIDs
+                ?? currentDocument.scenes[parentID]?.childrenIDs
+                ?? [];
 
             // HACK: Only update if the values have changed
             if (!compareArrays(filteredValues, prevValue))

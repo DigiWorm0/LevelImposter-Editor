@@ -6,6 +6,7 @@ import {createElement} from "@editor/document/elements/createElement";
 import store from "../../../shared/store";
 import {selectedElementIDsAtom} from "../../selection/stores/elementSelectionStore";
 import {readProperty} from "@editor/document/properties/readProperty";
+import {getElementParentID} from "@editor/document/elements/getElementParentID";
 
 /**
  * Pastes elements from the clipboard into the map.
@@ -33,6 +34,9 @@ const pasteElementsFromClipboardContent = (
     // Generates a new ID if reference something in the same selection
     // Otherwise, reuse the existing ID to maintain references to elements not in the selection
     const newIDs = new Map<GUID, GUID>();
+    for (const elem of elements)
+        if (!newIDs.has(elem.id))
+            newIDs.set(elem.id, generateGUID());
 
     const getNewIDFromOldID = (id: MaybeGUID, alwaysMakeNewID: boolean = false) => {
         if (id === undefined)
@@ -56,10 +60,13 @@ const pasteElementsFromClipboardContent = (
     elements.forEach(elem => {
 
         // Generate a new name + id
-        const newID = getNewIDFromOldID(elem.id, true) || generateGUID();
+        const newID = getNewIDFromOldID(elem.id, true) ?? generateGUID();
 
-        // Check if the parent is in the selection
-        const isParentInSelection = elements.some(e => e.id === elem.parentID);
+        // Find the parent in the pasted hierarchy, or retain the original parent.
+        const copiedParent = elements.find(e => e.childrenIDs.includes(elem.id));
+        const parentID = copiedParent
+            ? getNewIDFromOldID(copiedParent.id)
+            : getElementParentID(map, elem.id);
 
         // Add the element to the map
         createElement({
@@ -68,10 +75,13 @@ const pasteElementsFromClipboardContent = (
             // New ID, name, and position
             id: newID,
             name: `${elem.name} (Copy)`,
-            x: isParentInSelection ? elem.x : elem.x + 1,
+            transform: {
+                ...elem.transform,
+                x: elem.transform.x + (copiedParent ? 0 : 1)
+            },
+            childrenIDs: [],
 
-            // Set new IDs
-            parentID: getNewIDFromOldID(elem.parentID),
+            // Set new IDs for property references.
             properties: {
                 ...elem.properties,
                 parent: getNewIDFromOldID(readProperty(elem.properties, "parent")),
@@ -80,7 +90,7 @@ const pasteElementsFromClipboardContent = (
                 middleVent: getNewIDFromOldID(readProperty(elem.properties, "middleVent")),
                 teleporter: getNewIDFromOldID(readProperty(elem.properties, "teleporter"))
             }
-        })(map);
+        }, parentID)(map);
     });
 
     if (!clipboardContent.focusIDs)
