@@ -1,14 +1,15 @@
 import {atom} from "jotai";
 import GUID, {EmptyGUID, MaybeGUID} from "@shared/types/GUID";
 import {sceneAtomFamily} from "@editor/document/scenes/useScene";
-import {docElementsAtom} from "@editor/document/documentStore";
+import {docElementsAtom, docScenesAtom} from "@editor/document/documentStore";
 import compareArrays from "@shared/utils/compareArrays";
 
-// TODO: Implement scenes
 export const currentSceneIDAtom = atom<MaybeGUID>(undefined);
 export const currentSceneAtom = atom((get) => {
-    const currentSceneID = get(currentSceneIDAtom) ?? EmptyGUID;
-    return get(sceneAtomFamily(currentSceneID));
+    const currentSceneID = get(currentSceneIDAtom);
+    return (currentSceneID && get(sceneAtomFamily(currentSceneID)))
+        ?? get(sceneAtomFamily(EmptyGUID))
+        ?? Object.values(get(docScenesAtom))[0];
 });
 
 let previousCurrentSceneElementIDs: GUID[] = [];

@@ -10,6 +10,7 @@ import {readProperty} from "@editor/document/properties/readProperty";
 import getElementVisibility, {ElemVisibility} from "@editor/document/elements/types/getElementVisibility";
 import {EmptyGUID, generateGUID, MaybeGUID} from "@shared/types/GUID";
 import {Transform} from "@editor/document/types/MapDocument";
+import {currentSceneAtom} from "@editor/document/scenes/sceneStore";
 
 export const createElement = (
     partialElem: Partial<MapElement>,
@@ -33,7 +34,10 @@ export const createElement = (
     map.elements[elem.id] = elem;
 
     const parentElement = parentID ? map.elements[parentID] : undefined;
-    const parentScene = parentID ? map.scenes[parentID] : map.scenes[EmptyGUID];
+    const currentScene = store.get(currentSceneAtom);
+    const parentScene = parentID
+        ? map.scenes[parentID]
+        : map.scenes[currentScene?.id ?? EmptyGUID];
     if (parentElement)
         parentElement.childrenIDs.push(elem.id);
     else

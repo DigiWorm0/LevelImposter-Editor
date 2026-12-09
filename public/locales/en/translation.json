@@ -60,6 +60,20 @@
     "new": "New Group",
     "add": "Add Group"
   },
+  "scene": {
+    "manage": "Manage Scenes",
+    "title": "Scenes",
+    "add": "Add Scene",
+    "defaultName": "Scene {{index}}",
+    "name": "Scene name",
+    "saveName": "Save scene name",
+    "remove": "Remove scene",
+    "confirmRemove": "Remove Scene",
+    "removeWarning": "Removing \"{{name}}\" will also remove all of its objects.",
+    "cancel": "Cancel",
+    "view": "View {{name}}",
+    "unnamed": "Unnamed Scene"
+  },
   "object": {
     "add": "Add Object",
     "delete": "Delete Object",

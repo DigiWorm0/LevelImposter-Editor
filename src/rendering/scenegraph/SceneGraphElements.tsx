@@ -1,16 +1,17 @@
 import SceneGraphElement from "./SceneGraphElement";
 import React from "react";
-import {useElementChildIDs} from "@editor/document/elements/useElementChildIDs";
 import {Divider, List} from "@mui/material";
 import SceneGraphOrigin from "./SceneGraphOrigin";
+import {useAtomValue} from "jotai";
+import {currentSceneAtom} from "@editor/document/scenes/sceneStore";
 
 export interface SceneGraphElementsProps {
     searchQuery: string;
 }
 
 export default function SceneGraphElements(props: SceneGraphElementsProps) {
-    // TODO: Replace w/ scenes
-    const elementIDs = useElementChildIDs(undefined);
+    const currentScene = useAtomValue(currentSceneAtom);
+    const elementIDs = currentScene?.childrenIDs ?? [];
     return (
         <List sx={{flexGrow: 1, overflowY: "auto"}}>
             <SceneGraphOrigin/>
