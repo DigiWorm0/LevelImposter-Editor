@@ -9,7 +9,7 @@ export const DefaultMapDocument: MapDocument = {
     scenes: {
         [EmptyGUID]: {
             id: EmptyGUID,
-            name: "Map Scene",
+            name: "Default Scene",
             childrenIDs: []
         }
     }

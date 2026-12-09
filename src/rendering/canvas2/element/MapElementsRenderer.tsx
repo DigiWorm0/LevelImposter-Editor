@@ -1,10 +1,12 @@
 import MapElement from "./MapElement";
-import {useElementChildIDs} from "@editor/document/elements/useElementChildIDs";
 import MapElementError from "./MapElementError";
 import ErrorBoundary from "../../utils/ErrorBoundary";
+import {useAtomValue} from "jotai";
+import {currentSceneAtom} from "@editor/document/scenes/sceneStore";
 
 export default function MapElementsRenderer() {
-    const rootElementIDs = useElementChildIDs(undefined);
+    const currentScene = useAtomValue(currentSceneAtom);
+    const rootElementIDs = currentScene?.childrenIDs ?? [];
 
     return (
         <pixiContainer>

@@ -1,16 +1,17 @@
 import MapElementError from "./MapElementError";
 import ErrorBoundary from "../../utils/ErrorBoundary";
-import useElementIDs from "@editor/document/elements/useElementIDs";
+import {useAtomValue} from "jotai";
+import {currentSceneElementIDsAtom} from "@editor/document/scenes/sceneStore";
 import MapElementOverlays from "./MapElementOverlays";
 import usePlayheadTicker from "../../timeline/hooks/usePlayheadTicker";
 
 export default function MapElementOverlaysRenderer() {
-    const allElementIDs = useElementIDs();
+    const elementIDs = useAtomValue(currentSceneElementIDsAtom);
     usePlayheadTicker();
 
     return (
         <pixiContainer>
-            {allElementIDs.map(id => (
+            {elementIDs.map(id => (
                 <ErrorBoundary
                     key={id}
                     fallback={<MapElementError elementID={id}/>}

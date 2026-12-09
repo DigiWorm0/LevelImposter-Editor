@@ -51,6 +51,8 @@ export default function ImageUpload(props: ImageUploadProps) {
         // Identify the asset type
         const arrayBuffer = await blob.arrayBuffer();
         let assetType = parseAssetType(arrayBuffer);
+        if (assetType === "application/octet-stream" && file.type.startsWith("image/"))
+            assetType = file.type;
         const isGIF = assetType === "image/gif";
 
         // Check if the asset type is valid
@@ -105,7 +107,7 @@ export default function ImageUpload(props: ImageUploadProps) {
         // Try to upload the file
         tryUploadFile(file)
             .catch(toaster.error);   // Warn on error
-    }, [props.onUpload]);
+    }, [tryUploadFile, toaster]);
 
     return (
         <div

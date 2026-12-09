@@ -1,16 +1,16 @@
 import {ListItemButton, ListItemIcon, ListItemText} from "@mui/material";
 import {SceneGraphListItem} from "./SceneGraphListItem";
 import {Public} from "@mui/icons-material";
-import {docNameAtom} from "@editor/document/documentStore";
 import useDraggingElementID from "./useDraggingElementID";
 import React from "react";
 import handleSceneGraphDrop from "./handleSceneGraphDrop";
 import {useAtomValue} from "jotai";
 import selectElementID from "../../editor/selection/selectElementID";
 import {panToElement} from "@editor/viewport/panToElement";
+import {currentSceneAtom} from "@editor/document/scenes/sceneStore";
 
 export default function SceneGraphOrigin() {
-    const mapName = useAtomValue(docNameAtom);
+    const scene = useAtomValue(currentSceneAtom);
 
     const [, setDraggingID] = useDraggingElementID();
     const [isDragOver, setDragOver] = React.useState(false);
@@ -48,7 +48,7 @@ export default function SceneGraphOrigin() {
                 <ListItemIcon sx={{minWidth: 40}}>
                     <Public/>
                 </ListItemIcon>
-                <ListItemText primary={mapName}/>
+                <ListItemText primary={scene?.name || "Unnamed Scene"}/>
             </ListItemButton>
         </SceneGraphListItem>
     );

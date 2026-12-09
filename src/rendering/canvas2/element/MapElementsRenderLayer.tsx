@@ -1,6 +1,7 @@
 import React from "react";
 import {IRenderLayer} from "pixi.js";
-import useElementIDs from "@editor/document/elements/useElementIDs";
+import {useAtomValue} from "jotai";
+import {currentSceneElementIDsAtom} from "@editor/document/scenes/sceneStore";
 import {getMapElementRef} from "@/rendering/canvas2/element/useMapElementRef";
 
 /**
@@ -8,7 +9,7 @@ import {getMapElementRef} from "@/rendering/canvas2/element/useMapElementRef";
  * This uses Pixi.js `RenderLayer` to fix this by manually assigning render order of all `MapElement` components.
  */
 export default function MapElementsRenderLayer() {
-    const elementIDs = useElementIDs();
+    const elementIDs = useAtomValue(currentSceneElementIDsAtom);
     const renderLayerRef = React.useRef<IRenderLayer>(null);
 
     React.useEffect(() => {

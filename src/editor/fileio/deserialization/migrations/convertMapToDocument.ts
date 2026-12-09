@@ -11,7 +11,7 @@ export const convertMapToDocument = (map: LIMap): MapDocument => {
         scenes: {
             [EmptyGUID]: {
                 id: EmptyGUID,
-                name: map.name,
+                name: "Default Scene",
                 childrenIDs: map.elements
                     .filter(e => e.parentID == null || e.parentID === EmptyGUID)
                     .map(e => e.id)
