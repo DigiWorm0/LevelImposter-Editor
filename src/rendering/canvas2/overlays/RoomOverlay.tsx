@@ -4,6 +4,7 @@ import {useElement} from "@editor/document/elements/useElement";
 import {readProperty} from "@editor/document/properties/readProperty";
 import {useAtomValue} from "jotai";
 import {settingsAtom} from "@editor/settings/settingsStore";
+import {isScriptViewAtom} from "@editor/viewport/viewModeStore";
 
 interface RoomOverlayProps {
     elementID: GUID;
@@ -12,6 +13,7 @@ interface RoomOverlayProps {
 export default function RoomOverlay(props: RoomOverlayProps) {
     const elem = useElement(props.elementID);
     const {isRoomNameVisible} = useAtomValue(settingsAtom);
+    const isScriptView = useAtomValue(isScriptViewAtom);
 
     const isRoom = elem?.type === "util-room";
     const isElemNameVisible = readProperty(elem?.properties, "isRoomNameVisible") ?? true;
@@ -19,7 +21,8 @@ export default function RoomOverlay(props: RoomOverlayProps) {
     if (!elem ||
         !isRoom ||
         !isRoomNameVisible ||
-        !isElemNameVisible)
+        !isElemNameVisible ||
+        isScriptView)
         return null;
 
     return (

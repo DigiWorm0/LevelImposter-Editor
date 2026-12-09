@@ -18,6 +18,7 @@ import NavDivider from "./NavDivider";
 import MapPublishButton from "../buttons/MapPublishButton";
 import OptimizeMapButton from "../buttons/OptimizeMapButton";
 import CompressMapButton from "../buttons/CompressMapButton";
+import ScriptViewButton from "../buttons/ScriptViewButton";
 import {setFocus} from "@editor/hotkeys/setFocus";
 import {Scope} from "@editor/hotkeys/focusStore";
 
@@ -60,6 +61,8 @@ export default function Topbar() {
             <CopyButton/>
             <PasteButton/>
             <DeleteObjectButton/>
+            <NavDivider/>
+            <ScriptViewButton/>
 
             <Typography sx={{flexGrow: 1}}/>
 

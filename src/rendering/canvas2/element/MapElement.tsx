@@ -21,6 +21,8 @@ import {moveElement} from "@editor/document/elements/moveElement";
 import {settingsAtom} from "@editor/settings/settingsStore";
 import {isEmbedded} from "@editor/url/getEmbedFromURL";
 import {readProperty} from "@editor/document/properties/readProperty";
+import {isScriptViewAtom} from "@editor/viewport/viewModeStore";
+import isTriggerElement from "@editor/document/elements/types/isTriggerElement";
 
 export interface MapElementProps {
     elementID: MaybeGUID;
@@ -35,10 +37,12 @@ export default function MapElement(props: MapElementProps) {
     const containerRef = useMapElementRef(props.elementID);
 
     const isColliderSelected = useAtomValue(isColliderSelectedAtom);
+    const isScriptView = useAtomValue(isScriptViewAtom);
     const isVisible = readProperty(element?.properties, "isVisible") ?? true;
     const color = readProperty(element?.properties, "color") ?? "#ffffff";
 
-    const isListening = !isColliderSelected && !isEmbedded && isVisible;
+    const isScriptLocked = isScriptView && !isTriggerElement(element?.type);
+    const isListening = !isColliderSelected && !isEmbedded && isVisible && !isScriptLocked;
     const isLocked = !isListening || readProperty(element?.properties, "isLocked");
 
     // Check if sprite is loaded
@@ -99,7 +103,7 @@ export default function MapElement(props: MapElementProps) {
                         x={0}
                         y={0}
                         alpha={opacity}
-                        cursor={readProperty(element.properties, "isLocked") ? "default" : "pointer"}
+                        cursor={isLocked ? "default" : "pointer"}
 
                         eventMode={isListening ? "static" : "none"}
                         onMouseEnter={() => mapElementEventEmitter.emit("mouseOver", element.id)}

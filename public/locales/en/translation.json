@@ -51,6 +51,10 @@
     "errorExternalClipboard": "External pasting is unsupported by Firefox",
     "errorInsecureContext": "Paste is not allowed in HTTP mode"
   },
+  "view": {
+    "script": "Switch to Script View",
+    "default": "Switch to Default View"
+  },
   "size": {
     "bytes": "{{size}} bytes",
     "kilobytes": "{{size}} KB",
