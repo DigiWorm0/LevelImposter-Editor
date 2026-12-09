@@ -11,10 +11,12 @@ import {
     publishThumbnailAtom
 } from "@editor/firebase/publish/publishStore";
 import {documentAtom} from "@editor/document/documentStore";
-import {MapDocument} from "@editor/document/types/MapDocument";
 import {generateGUID} from "@/shared/types/GUID";
 import {PropertiesTable} from "@editor/document/properties/PropertiesTable";
 import {readProperty} from "@editor/document/properties/readProperty";
+import convertDocumentToMap from "@editor/fileio/serialization/convertDocumentToMap";
+import LIMap from "@/map-format/LIMap";
+import LIMetadata from "@/map-format/LIMetadata";
 
 const MAX_VALUE = 2147483647;
 
@@ -26,15 +28,16 @@ export const publishMap = async (onProgress: (percent: number) => void) => {
     checkUserPermissions();
 
     // Make local copy of map to modify properties before publishing
-    const modifiedMap = {
+    const modifiedDocument = {
         ...map,
         properties: getModifiedMapProperties(map.properties)
     };
+    const modifiedMap = convertDocumentToMap(modifiedDocument);
 
     // Publish Files
     await uploadMapFile(modifiedMap, onProgress);
     if (thumbnail)
-        modifiedMap.properties.thumbnailURL = await uploadMapThumbnail(
+        modifiedMap.thumbnailURL = await uploadMapThumbnail(
             modifiedMap.id,
             thumbnail,
             onProgress
@@ -95,7 +98,7 @@ const uploadMapThumbnail = async (
 
 // Uploads the map file to Firebase Storage
 const uploadMapFile = async (
-    map: MapDocument,
+    map: LIMap,
     onProgress: (percent: number) => void
 ) => {
     const user = store.get(currentUserAtom);
@@ -108,31 +111,29 @@ const uploadMapFile = async (
 };
 
 // Posts the map metadata to Firestore
-const postMapMetadata = async (map: MapDocument) => {
-    // Collapse `LIMap` to `LIMetadata`
-    // Removes unnecessary data from the map
-    // const mapMetadata: LIMetadata = {
-    //     v: map.v,
-    //     id: map.id,
-    //     idVersion: map.idVersion ?? null,
-    //     name: map.name,
-    //     description: map.description,
-    //     isPublic: map.isPublic,
-    //     authorID: map.authorID,
-    //     authorName: map.authorName,
-    //     createdAt: map.createdAt,
-    //     thumbnailURL: map.thumbnailURL ?? null,
-    //     remixOf: map.remixOf ?? null,
-    //     likeCount: map.likeCount,
-    //     downloadCount: map.downloadCount,
-    //     isVerified: map.isVerified,
-    //     mapTarget: map.mapTarget ?? null,
-    // };
+const postMapMetadata = async (map: LIMap) => {
+    const mapMetadata: LIMetadata = {
+        v: map.v,
+        id: map.id,
+        idVersion: map.idVersion ?? null,
+        name: map.name,
+        description: map.description,
+        isPublic: map.isPublic,
+        authorID: map.authorID,
+        authorName: map.authorName,
+        createdAt: map.createdAt,
+        thumbnailURL: map.thumbnailURL ?? null,
+        remixOf: map.remixOf ?? null,
+        likeCount: map.likeCount,
+        downloadCount: map.downloadCount,
+        isVerified: map.isVerified,
+        mapTarget: map.mapTarget ?? null,
+    };
 
     // Upload to Firestore
     const storeRef = collection(db, "maps");
     const docRef = doc(storeRef, map.id);
-    await setDoc(docRef, map);
+    await setDoc(docRef, mapMetadata);
 };
 
 // Uploads a file to Firebase Storage with progress tracking

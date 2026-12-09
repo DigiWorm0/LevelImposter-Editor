@@ -3,11 +3,11 @@ import {zip} from "fflate";
 import store from "../../../shared/store";
 import {allAssetsAtom} from "@editor/assets/assetsStore";
 import {toUTF8} from "@editor/fileio/serialization/toUTF8";
-import {MapDocument} from "@editor/document/types/MapDocument";
+import LIMap from "@/map-format/LIMap";
 
-export default async function serializeCompressedLIMFile(doc: MapDocument): Promise<Uint8Array> {
+export default async function serializeCompressedLIMFile(map: LIMap): Promise<Uint8Array> {
     // Serialize JSON
-    const jsonString = toUTF8(JSON.stringify(doc));
+    const jsonString = toUTF8(JSON.stringify(map));
     const jsonData = new Uint8Array(jsonString.length);
     const textEncoder = new TextEncoder();
     textEncoder.encodeInto(jsonString, jsonData);

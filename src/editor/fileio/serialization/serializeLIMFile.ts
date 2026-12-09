@@ -1,18 +1,18 @@
 import {toUTF8} from "./toUTF8";
 import store from "../../../shared/store";
 import {allAssetsAtom} from "@editor/assets/assetsStore";
-import {MapDocument} from "@editor/document/types/MapDocument";
+import LIMap from "@/map-format/LIMap";
 
 /**
- * Serializes a MapDocument to a LIM2 file format
- * @param doc - The MapDocument to serialize
+ * Serializes an LIMap to a LIM2 file format
+ * @param map - The LIMap to serialize
  * @returns A promise that resolves to the serialized LIM2 file as a Uint8Array
  */
-export default async function serializeLIMFile(doc: MapDocument): Promise<Uint8Array> {
+export default async function serializeLIMFile(map: LIMap): Promise<Uint8Array> {
     const assets = store.get(allAssetsAtom); // TODO: Separate getter to get serializable assets
 
     // Serialize JSON
-    const jsonString = toUTF8(JSON.stringify(doc));
+    const jsonString = toUTF8(JSON.stringify(map));
     const jsonLength = jsonString.length;
 
     // Create Data Array
