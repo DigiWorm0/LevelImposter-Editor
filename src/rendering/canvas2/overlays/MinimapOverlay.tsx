@@ -2,6 +2,7 @@ import GUID from "@shared/types/GUID";
 import {MINIMAP_HEIGHT, MINIMAP_WIDTH} from "@/db/elementDefaults";
 import {UNITY_SCALE} from "@editor/viewport/coordinates";
 import {useElement} from "@editor/document/elements/useElement";
+import {readProperty} from "@editor/document/properties/readProperty";
 
 export interface MinimapOverlayProps {
     elementID: GUID;
@@ -10,7 +11,7 @@ export interface MinimapOverlayProps {
 export default function MinimapOverlay(props: MinimapOverlayProps) {
     const element = useElement(props.elementID);
 
-    const scale = element?.properties.minimapScale ?? 1;
+    const scale = readProperty(element?.properties, "minimapScale") ?? 1;
     const width = MINIMAP_WIDTH * scale * UNITY_SCALE;
     const height = MINIMAP_HEIGHT * scale * UNITY_SCALE;
 

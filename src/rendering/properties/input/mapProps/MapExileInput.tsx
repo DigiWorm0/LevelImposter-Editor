@@ -9,6 +9,7 @@ import MapTarget from "@/map-format/MapTarget";
 import {setMapProperty} from "@editor/document/mapPropertyCommands";
 import executeCommand from "@editor/history/executeCommand";
 import {elementTypeExistsAtomFamily} from "@/rendering/modals/AddObject/useElementTypeExists";
+import {readProperty} from "@editor/document/properties/readProperty";
 
 export default function MapExileInput() {
     const {t} = useTranslation();
@@ -19,8 +20,8 @@ export default function MapExileInput() {
     const currentValue = React.useMemo(() => {
         if (hasEjectCamera)
             return "custom";
-        return properties.exileID ?? EXILE_IDS[0];
-    }, [properties.exileID, hasEjectCamera]);
+        return readProperty(properties, "exileID") ?? EXILE_IDS[0];
+    }, [properties, hasEjectCamera]);
 
     return (
         <Collapse in={mapTarget !== MapTarget.Lobby}>

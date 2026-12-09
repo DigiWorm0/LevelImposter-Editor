@@ -1,4 +1,5 @@
 import {MapElement} from "@editor/document/types/MapDocument";
+import {readProperty} from "@editor/document/properties/readProperty";
 
 const INVISIBLE_TYPES = [
     "util-spawn1",
@@ -77,14 +78,14 @@ export default function getElementVisibility(elem?: MapElement): ElemVisibility 
     if (INVISIBLE_TYPES.includes(elemType))
         return ElemVisibility.Invisible;
 
-    if (INVISIBLE_TYPES_NO_SPRITE.includes(elemType) && !elem.properties.spriteID)
+    if (INVISIBLE_TYPES_NO_SPRITE.includes(elemType) && !readProperty(elem.properties, "spriteID"))
         return ElemVisibility.InvisibleNoSprite;
 
     if (INVISIBLE_TYPES_MINIMAP.includes(elemType))
         return ElemVisibility.InvisibleMinimap;
 
     if (elem.type === "util-room") {
-        if (elem.properties.isRoomNameVisible === false)
+        if (readProperty(elem.properties, "isRoomNameVisible") === false)
             return ElemVisibility.Invisible;
         else
             return ElemVisibility.InvisibleMinimap;

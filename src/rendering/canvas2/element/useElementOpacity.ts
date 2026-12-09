@@ -7,6 +7,7 @@ import {useElement} from "@editor/document/elements/useElement";
 import {useAtomValue} from "jotai";
 import {isColliderSelectedAtom} from "@editor/selection/stores/colliderSelectionStore";
 import {settingsAtom} from "@editor/settings/settingsStore";
+import {readProperty} from "@editor/document/properties/readProperty";
 
 const SECONDARY_RENDER_TYPES = [
     "util-starfield",
@@ -24,10 +25,10 @@ export default function useElementOpacity(elementID: MaybeGUID): number {
     if (!elem)
         return 0;
 
-    const elemColorOpacity = new Color(elem.properties.color).alpha;
+    const elemColorOpacity = new Color(readProperty(elem.properties, "color")).alpha;
     const isAnimTarget = animTargets?.some(t => t.id === elementID);
     const elemVisibility = getElementVisibility(elem);
-    const isVisible = elem.properties.isVisible ?? true;
+    const isVisible = readProperty(elem.properties, "isVisible") ?? true;
     return elemColorOpacity * // The base opacity from the element color
         (isAnimTarget ? 0.5 : 1) * // If Element is Anim Target
         (isColliderSelected ? 0.5 : 1) * // If Collider is Selected

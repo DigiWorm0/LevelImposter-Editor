@@ -2,6 +2,7 @@ import GUID from "@shared/types/GUID";
 import {DEFAULT_SPORE_GAS_RANGE} from "@/db/elementDefaults";
 import {UNITY_SCALE} from "@editor/viewport/coordinates";
 import {useElement} from "@editor/document/elements/useElement";
+import {readProperty} from "@editor/document/properties/readProperty";
 
 export interface SporeOverlayProps {
     elementID: GUID;
@@ -10,7 +11,7 @@ export interface SporeOverlayProps {
 export default function SporeOverlay(props: SporeOverlayProps) {
     const element = useElement(props.elementID);
 
-    const radius = element?.properties.sporeRange ?? DEFAULT_SPORE_GAS_RANGE;
+    const radius = readProperty(element?.properties, "sporeRange") ?? DEFAULT_SPORE_GAS_RANGE;
 
     if (!element || element.type !== "util-spore")
         return null;

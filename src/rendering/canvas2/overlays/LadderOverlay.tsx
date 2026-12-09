@@ -5,6 +5,7 @@ import getOffsetFromElement from "../utils/getOffsetFromElement";
 import useMapElementRef from "../element/useMapElementRef";
 import TickingGraphics from "../common/TickingGraphics";
 import {useElement} from "@editor/document/elements/useElement";
+import {readProperty} from "@editor/document/properties/readProperty";
 
 export interface LadderOverlayProps {
     elementID: GUID;
@@ -14,8 +15,8 @@ export default function LadderOverlay(props: LadderOverlayProps) {
     const mapElementRef = useMapElementRef(props.elementID);
     const element = useElement(props.elementID);
 
-    const ladderOffset = element?.properties.ladderOffset ?? DEFAULT_LADDER_OFFSET;
-    const height = element?.properties.ladderHeight ?? DEFAULT_LADDER_HEIGHTS[element?.type ?? "util-ladder1"];
+    const ladderOffset = readProperty(element?.properties, "ladderOffset") ?? DEFAULT_LADDER_OFFSET;
+    const height = readProperty(element?.properties, "ladderHeight") ?? DEFAULT_LADDER_HEIGHTS[element?.type ?? "util-ladder1"];
 
     if (!element || !element?.type?.startsWith("util-ladder"))
         return null;

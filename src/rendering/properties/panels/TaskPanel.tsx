@@ -13,6 +13,7 @@ import {Notes, Room, Workspaces} from "@mui/icons-material";
 import TypePreviewImage from "../util/TypePreviewImage";
 import {useAtomValue} from "jotai";
 import {selectedElementTypeAtom} from "@editor/selection/stores/elementSelectionStore";
+import {readProperty} from "@editor/document/properties/readProperty";
 
 export default function TaskPanel() {
     const {t} = useTranslation();
@@ -28,7 +29,7 @@ export default function TaskPanel() {
 
     const hasDuplicateTempTask = React.useMemo(() => {
         const tempTasks = taskElems.filter((e) => e.type.startsWith("task-temp"));
-        const filteredTempTasks = tempTasks.filter((e) => e.properties.parent === parentID);
+        const filteredTempTasks = tempTasks.filter((e) => readProperty(e.properties, "parent") === parentID);
         return filteredTempTasks.length > 1 && selectedType?.startsWith("task-temp");
     }, [taskElems, selectedType]);
 

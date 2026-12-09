@@ -3,7 +3,7 @@ import useElementSprite from "../hooks/texture/useElementSprite";
 import React from "react";
 import {useElementChildIDs} from "@editor/document/elements/useElementChildIDs";
 import {UNITY_SCALE} from "@editor/viewport/coordinates";
-import getGlobalZFromLocalZ from "../utils/getGlobalZFromLocalZ";
+import getGlobalZFromTransform from "../utils/getGlobalZFromTransform";
 import degToRad from "@shared/math/degToRad";
 import {Container} from "pixi.js";
 import {useElement} from "@editor/document/elements/useElement";
@@ -27,14 +27,14 @@ export default function StaticMapElement(props: StaticMapElementProps) {
     return (
         <pixiContainer
             ref={props.containerRef}
-            x={props.disableTransformation ? 0 : element.x * UNITY_SCALE}
-            y={props.disableTransformation ? 0 : -element.y * UNITY_SCALE}
-            zIndex={props.disableTransformation ? 0 : -getGlobalZFromLocalZ(element.z, element.y)}
+            x={props.disableTransformation ? 0 : element.transform.x * UNITY_SCALE}
+            y={props.disableTransformation ? 0 : -element.transform.y * UNITY_SCALE}
+            zIndex={props.disableTransformation ? 0 : -getGlobalZFromTransform(element.transform)}
             scale={{
-                x: props.disableTransformation ? 1 : element.xScale,
-                y: props.disableTransformation ? 1 : element.yScale
+                x: props.disableTransformation ? 1 : element.transform.xScale,
+                y: props.disableTransformation ? 1 : element.transform.yScale
             }}
-            rotation={props.disableTransformation ? 0 : -degToRad(element.rotation)}
+            rotation={props.disableTransformation ? 0 : -degToRad(element.transform.rotation)}
         >
             <pixiSprite
                 anchor={0.5}

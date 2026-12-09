@@ -48,7 +48,5 @@ export default function handleSceneGraphDrop(targetElementID: MaybeGUID) {
             return;
 
         map.elements[targetElementID].childrenIDs.push(...elementIDsToMove);
-        for (const id of elementIDsToMove)
-            map.elements[id].parentID = targetElementID;
     });
 }

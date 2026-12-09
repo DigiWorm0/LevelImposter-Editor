@@ -2,14 +2,12 @@ import GUID from "@shared/types/GUID";
 import {zip} from "fflate";
 import store from "../../../shared/store";
 import {allAssetsAtom} from "@editor/assets/assetsStore";
-import {convertDocumentToMap} from "@editor/fileio/serialization/convertDocumentToMap";
 import {toUTF8} from "@editor/fileio/serialization/toUTF8";
 import {MapDocument} from "@editor/document/types/MapDocument";
 
 export default async function serializeCompressedLIMFile(doc: MapDocument): Promise<Uint8Array> {
     // Serialize JSON
-    const map = convertDocumentToMap(doc);
-    const jsonString = toUTF8(JSON.stringify({...map, assets: undefined}));
+    const jsonString = toUTF8(JSON.stringify(doc));
     const jsonData = new Uint8Array(jsonString.length);
     const textEncoder = new TextEncoder();
     textEncoder.encodeInto(jsonString, jsonData);

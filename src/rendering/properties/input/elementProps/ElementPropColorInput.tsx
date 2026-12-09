@@ -1,13 +1,13 @@
 import {Box} from "@mui/material";
 import React from "react";
 import LIColor from "@/map-format/LIColor";
-import LIProperties from "@/map-format/LIProperties";
+import {PropertySchema} from "@editor/document/properties/PropertiesTable";
 import ColorPicker from "../../../utils/ColorPicker";
 import useSelectedElemProp from "@editor/selection/useSelectedElemProperty";
 
 export interface ColorInputProps {
     name: string;
-    prop: keyof LIProperties;
+    prop: keyof PropertySchema;
     defaultValue: LIColor;
     disableAlpha?: boolean;
 }

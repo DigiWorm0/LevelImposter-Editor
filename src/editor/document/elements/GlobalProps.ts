@@ -1,7 +1,5 @@
-import {MapElementProperties} from "@editor/document/types/MapElementProperties";
-
 export interface GlobalProp {
-    prop: keyof MapElementProperties,
+    prop: string,
     types: (string | undefined)[]
 }
 

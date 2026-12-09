@@ -1,6 +1,7 @@
 import GUID from "@shared/types/GUID";
 import {UNITY_SCALE} from "@editor/viewport/coordinates";
 import {useElement} from "@editor/document/elements/useElement";
+import {readProperty} from "@editor/document/properties/readProperty";
 import {useAtomValue} from "jotai";
 import {settingsAtom} from "@editor/settings/settingsStore";
 
@@ -13,7 +14,7 @@ export default function RoomOverlay(props: RoomOverlayProps) {
     const {isRoomNameVisible} = useAtomValue(settingsAtom);
 
     const isRoom = elem?.type === "util-room";
-    const isElemNameVisible = elem?.properties.isRoomNameVisible ?? true;
+    const isElemNameVisible = readProperty(elem?.properties, "isRoomNameVisible") ?? true;
 
     if (!elem ||
         !isRoom ||

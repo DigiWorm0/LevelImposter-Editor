@@ -6,6 +6,7 @@ import {UNITY_SCALE} from "@editor/viewport/coordinates";
 import {useTick} from "@pixi/react";
 import {StarfieldOverlayProps} from "./StarfieldOverlay";
 import {useElement} from "@editor/document/elements/useElement";
+import {readProperty} from "@editor/document/properties/readProperty";
 
 export default function StarfieldOverlayStar(props: StarfieldOverlayProps) {
     const element = useElement(props.elementID);
@@ -13,13 +14,13 @@ export default function StarfieldOverlayStar(props: StarfieldOverlayProps) {
     const spriteRef = useRef<Sprite>(null);
 
     // Get Properties
-    const height = element?.properties.starfieldHeight ?? DEFAULT_STARFIELD_HEIGHT;
-    const length = element?.properties.starfieldLength ?? DEFAULT_STARFIELD_LENGTH;
-    const minSpeed = element?.properties.starfieldMinSpeed ?? DEFAULT_STARFIELD_MINSPEED;
-    const maxSpeed = element?.properties.starfieldMaxSpeed ?? DEFAULT_STARFIELD_MAXSPEED;
-    const minSize = element?.properties.starfieldMinSize ?? 100;
-    const maxSize = element?.properties.starfieldMaxSize ?? 100;
-    const scaleSpeedBySize = element?.properties.starfieldScaleSpeedBySize ?? true;
+    const height = readProperty(element?.properties, "starfieldHeight") ?? DEFAULT_STARFIELD_HEIGHT;
+    const length = readProperty(element?.properties, "starfieldLength") ?? DEFAULT_STARFIELD_LENGTH;
+    const minSpeed = readProperty(element?.properties, "starfieldMinSpeed") ?? DEFAULT_STARFIELD_MINSPEED;
+    const maxSpeed = readProperty(element?.properties, "starfieldMaxSpeed") ?? DEFAULT_STARFIELD_MAXSPEED;
+    const minSize = readProperty(element?.properties, "starfieldMinSize") ?? 100;
+    const maxSize = readProperty(element?.properties, "starfieldMaxSize") ?? 100;
+    const scaleSpeedBySize = readProperty(element?.properties, "starfieldScaleSpeedBySize") ?? true;
 
     // Save speed/position between re-renders
     const starState = React.useRef({

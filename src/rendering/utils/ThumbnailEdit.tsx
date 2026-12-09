@@ -9,6 +9,7 @@ import {CloudUpload, Refresh} from "@mui/icons-material";
 import useMapThumbnailURL from "@editor/firebase/hooks/useMapThumbnailURL";
 import {useAtom, useAtomValue} from "jotai";
 import {publishThumbnailAtom} from "@editor/firebase/publish/publishStore";
+import {readProperty} from "@editor/document/properties/readProperty";
 
 export default function ThumbnailEdit() {
     const docProperties = useAtomValue(docPropertiesAtom);
@@ -21,13 +22,14 @@ export default function ThumbnailEdit() {
      * Set default thumbnail.
      */
     React.useEffect(() => {
-        if (!docProperties.thumbnailURL || thumbnail)
+        const newThumbnailURL = readProperty(docProperties, "thumbnailURL");
+        if (!newThumbnailURL || thumbnail)
             return;
-        fetch(docProperties.thumbnailURL)
+        fetch(newThumbnailURL)
             .then((response) => response.blob())
             .then((blob) => setThumbnail(blob))
             .catch(toaster.error);
-    }, [docProperties.thumbnailURL, setThumbnail]);
+    }, [docProperties, setThumbnail]);
 
     /**
      * Resizes an image to the specified width and height.

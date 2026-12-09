@@ -1,6 +1,7 @@
 import {MAP_FORMAT_VER} from "@/map-format/version";
 import LIMap from "@/map-format/LIMap";
 import {EmptyGUID} from "@/shared/types/GUID";
+import {readProperty} from "@editor/document/properties/readProperty";
 
 /**
  * Checks for and applies necessary migrations to a LIMap object.
@@ -29,11 +30,12 @@ export default function checkForMapMigrations(map: LIMap) {
             elem.z = 0;
 
         // noinspection JSDeprecatedSymbols
-        if (elem.properties.triggerFadeTime !== undefined) {
-            for (const trigger of elem.properties.triggers ?? []) {
+        const triggerFadeTime = readProperty(elem.properties, "triggerFadeTime");
+        if (triggerFadeTime !== undefined) {
+            for (const trigger of readProperty(elem.properties, "triggers") ?? []) {
                 trigger.properties = {
                     ...trigger.properties,
-                    fadeTime: elem.properties.triggerFadeTime
+                    fadeTime: triggerFadeTime
                 };
             }
             elem.properties.triggerFadeTime = undefined;

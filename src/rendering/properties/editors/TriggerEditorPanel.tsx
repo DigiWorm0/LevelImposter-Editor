@@ -9,6 +9,7 @@ import useTriggerInputs from "./useTriggerInputs";
 import {Timer} from "@mui/icons-material";
 import NumericPanelInput from "../input/panel/NumericPanelInput";
 import {useElement} from "@editor/document/elements/useElement";
+import {readProperty} from "@editor/document/properties/readProperty";
 
 interface TriggerEditorProps {
     triggerID: string;
@@ -89,7 +90,7 @@ export default function TriggerEditorPanel(props: TriggerEditorProps) {
             </Select>
             {(trigger.triggerID === "show" || trigger.triggerID === "hide") && (
                 <NumericPanelInput
-                    value={trigger.properties?.["fadeTime"] ?? 0}
+                    value={readProperty(trigger.properties, "fadeTime") ?? 0}
                     onChange={value => {
                         setTrigger({
                             ...trigger,

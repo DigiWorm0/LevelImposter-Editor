@@ -5,6 +5,7 @@ import {DEFAULT_STARFIELD_HEIGHT, DEFAULT_STARFIELD_LENGTH} from "@/db/elementDe
 import {UNITY_SCALE} from "@editor/viewport/coordinates";
 import GUID from "@shared/types/GUID";
 import {useElement} from "@editor/document/elements/useElement";
+import {readProperty} from "@editor/document/properties/readProperty";
 
 export interface StarfieldAreaOverlayProps {
     elementID: GUID;
@@ -14,8 +15,8 @@ export default function StarfieldAreaOverlay(props: StarfieldAreaOverlayProps) {
     const element = useElement(props.elementID);
     const mapElementRef = useMapElementRef(props.elementID);
 
-    const height = element?.properties.starfieldHeight ?? DEFAULT_STARFIELD_HEIGHT;
-    const length = element?.properties.starfieldLength ?? DEFAULT_STARFIELD_LENGTH;
+    const height = readProperty(element?.properties, "starfieldHeight") ?? DEFAULT_STARFIELD_HEIGHT;
+    const length = readProperty(element?.properties, "starfieldLength") ?? DEFAULT_STARFIELD_LENGTH;
 
     if (!element || element.type !== "util-starfield")
         return null;

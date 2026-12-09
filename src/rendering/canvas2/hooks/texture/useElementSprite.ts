@@ -5,6 +5,7 @@ import {spriteAtomFamily} from "./useSprite";
 import {elementAtomFamily} from "@editor/document/elements/useElement";
 import {textureFromURLAtomFamily} from "@/rendering/canvas2/hooks/texture/useTextureFromURL";
 import cachedAtomFamily from "@shared/atomics/cachedAtomFamily";
+import {readProperty} from "@editor/document/properties/readProperty";
 
 const UNKNOWN_SPRITE_URL = "/sprites/util-unknown.png";
 
@@ -21,7 +22,8 @@ export const elementSpriteAtomFamily = cachedAtomFamily(async (id: MaybeGUID, ge
     const defaultTypeSprite = await get(textureFromURLAtomFamily(`/sprites/${element.type}.png`));
 
     // Get element sprite
-    const sprite = await get(spriteAtomFamily(element.properties.spriteID));
+    const spriteID = readProperty(element.properties, "spriteID");
+    const sprite = await get(spriteAtomFamily(spriteID));
     if (!sprite)
         return defaultTypeSprite || unknownSprite;
     return sprite;

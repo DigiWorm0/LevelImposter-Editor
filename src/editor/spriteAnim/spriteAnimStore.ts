@@ -5,6 +5,7 @@ import {availableSpriteAnimTypesAtom} from "./availableSpriteAnimTypes";
 import executeCommand from "@editor/history/executeCommand";
 import {setElementProp} from "@editor/document/elements/setElementProp";
 import type LISpriteAnimation from "@/map-format/LISpriteAnimation";
+import {readProperty} from "@editor/document/properties/readProperty";
 
 export const isSpriteAnimPlayingAtom = atom(true);
 export const isSpriteAnimEditorOpenAtom = atom(false);
@@ -15,7 +16,7 @@ export const activeSpriteAnimTypeAtom = atom((get) => {
 });
 
 export const selectedSpriteAnimAtom = atom((get) => {
-    const animations = get(selectedElementAtom)?.properties.animations ?? [];
+    const animations = readProperty(get(selectedElementAtom)?.properties, "animations") ?? [];
     const id = get(selectedSpriteAnimIDAtom);
     const type = get(activeSpriteAnimTypeAtom);
     return animations.find(anim => anim.id === id && anim.frames.length > 0) ??
@@ -25,7 +26,7 @@ export const selectedSpriteAnimAtom = atom((get) => {
     if (!element)
         return;
 
-    const animations = element.properties.animations ?? [];
+    const animations = readProperty(element.properties, "animations") ?? [];
     const selectedAnim = get(selectedSpriteAnimAtom);
     const index = selectedAnim
         ? animations.findIndex(anim => anim.id === selectedAnim.id)

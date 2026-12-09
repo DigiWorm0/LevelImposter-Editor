@@ -5,13 +5,14 @@ import Canvas2 from "../canvas2/Canvas2";
 import {useAtomValue} from "jotai";
 import {setFocus} from "@editor/hotkeys/setFocus";
 import {Scope} from "@editor/hotkeys/focusStore";
+import {readProperty} from "@editor/document/properties/readProperty";
 
 export default function Canvas() {
     const properties = useAtomValue(docPropertiesAtom);
 
     return (
         <Paper
-            style={properties.bgColor ? {backgroundColor: properties.bgColor} : undefined}
+            style={readProperty(properties, "bgColor") ? {backgroundColor: readProperty(properties, "bgColor")} : undefined}
             tabIndex={-1}
             elevation={0}
             onClick={() => setFocus(Scope.Canvas)}
@@ -34,7 +35,7 @@ export default function Canvas() {
             {/*    y={windowHeight / 2}*/}
             {/*    ref={stageRef}*/}
             {/*    perfectDrawEnabled={false}*/}
-            {/*    imageSmoothingEnabled={properties.pixelArtMode !== true}*/}
+            {/*    imageSmoothingEnabled={readProperty(properties, "pixelArtMode") !== true}*/}
             {/*    onClick={deselectAll}*/}
             {/*>*/}
             {/*    <Layer>*/}

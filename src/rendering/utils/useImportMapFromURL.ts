@@ -3,6 +3,7 @@ import useToaster from "../toast/useToaster";
 import {useTranslation} from "react-i18next";
 import {importMapFromID} from "@editor/firebase/importMapFromID";
 import {getMapIDFromURL, removeMapIDFromURL} from "@editor/url/getMapIDFromURL";
+import {readProperty} from "@editor/document/properties/readProperty";
 
 export default function useImportMapFromURL() {
     const toaster = useToaster();
@@ -20,7 +21,7 @@ export default function useImportMapFromURL() {
             toaster.dismiss(toastID);
             toaster.success(t("embed.loadedMap", {
                 name: map.name,
-                author: map.properties.authorName ?? "Unknown"
+                author: readProperty(map.properties, "authorName") ?? "Unknown"
             }));
         }).catch(toaster.error);
     }, []);

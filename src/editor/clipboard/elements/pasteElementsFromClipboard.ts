@@ -5,6 +5,7 @@ import ClipboardContent from "../ClipboardContent";
 import {createElement} from "@editor/document/elements/createElement";
 import store from "../../../shared/store";
 import {selectedElementIDsAtom} from "../../selection/stores/elementSelectionStore";
+import {readProperty} from "@editor/document/properties/readProperty";
 
 /**
  * Pastes elements from the clipboard into the map.
@@ -73,11 +74,11 @@ const pasteElementsFromClipboardContent = (
             parentID: getNewIDFromOldID(elem.parentID),
             properties: {
                 ...elem.properties,
-                parent: getNewIDFromOldID(elem.properties.parent),
-                leftVent: getNewIDFromOldID(elem.properties.leftVent),
-                rightVent: getNewIDFromOldID(elem.properties.rightVent),
-                middleVent: getNewIDFromOldID(elem.properties.middleVent),
-                teleporter: getNewIDFromOldID(elem.properties.teleporter)
+                parent: getNewIDFromOldID(readProperty(elem.properties, "parent")),
+                leftVent: getNewIDFromOldID(readProperty(elem.properties, "leftVent")),
+                rightVent: getNewIDFromOldID(readProperty(elem.properties, "rightVent")),
+                middleVent: getNewIDFromOldID(readProperty(elem.properties, "middleVent")),
+                teleporter: getNewIDFromOldID(readProperty(elem.properties, "teleporter"))
             }
         })(map);
     });

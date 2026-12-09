@@ -8,6 +8,7 @@ import {Palette, Refresh} from "@mui/icons-material";
 import {useAtomValue} from "jotai";
 import executeCommand from "@editor/history/executeCommand";
 import {setMapProperty} from "@editor/document/mapPropertyCommands";
+import {readProperty} from "@editor/document/properties/readProperty";
 
 
 export default function MapSkyboxInput() {
@@ -37,7 +38,7 @@ export default function MapSkyboxInput() {
                     <ColorPicker
                         disableAlpha
                         title={t("settings.map.setColor")}
-                        color={hexToColor(properties.bgColor || "#ffffff")}
+                        color={hexToColor(readProperty(properties, "bgColor") || "#ffffff")}
                         onChange={color => executeCommand(setMapProperty("bgColor", colorToHex(color)))}
                     />
                     <Button

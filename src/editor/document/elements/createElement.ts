@@ -5,7 +5,8 @@ import {viewportAtom} from "@/rendering/canvas2/hooks/useViewport";
 import {UNITY_SCALE} from "@editor/viewport/coordinates";
 import selectElementID from "../../selection/selectElementID";
 import {MapElement} from "@editor/document/types/MapDocument";
-import {MapElementProperties} from "@editor/document/types/MapElementProperties";
+import {PropertySchema} from "@editor/document/properties/PropertiesTable";
+import {readProperty} from "@editor/document/properties/readProperty";
 import getElementVisibility, {ElemVisibility} from "@editor/document/elements/types/getElementVisibility";
 import {generateGUID} from "@shared/types/GUID";
 
@@ -18,10 +19,10 @@ export const createElement = (partialElem: Partial<MapElement>): EditorCommand =
 
     const allElements = Object.values(map.elements);
     for (const globalProp of globalProps) {
-        const prop = globalProp.prop as keyof MapElementProperties;
+        const prop = globalProp.prop as keyof PropertySchema;
         const existingElement = allElements.find(e => globalProp.types.includes(e.type ?? ""));
         if (existingElement)
-            elem.properties[prop] = existingElement.properties[prop];
+            elem.properties[prop] = readProperty(existingElement.properties, prop);
     }
 
     // Add the element to the map

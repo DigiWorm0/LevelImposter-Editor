@@ -1,6 +1,7 @@
 import {EditorCommand} from "../history/executeCommand";
 import {MaybeGUID} from "@shared/types/GUID";
 import {deleteAsset} from "./deleteAsset";
+import {readProperty} from "@editor/document/properties/readProperty";
 
 // Return the number of references replaced by the last call to replaceMapAsset
 export let replaceMapAssetReferenceCount = 0;
@@ -25,27 +26,25 @@ export const replaceMapAsset = (
     for (const element of allElements) {
 
         // Update other properties
-        element.properties.spriteID = checkID(element.properties.spriteID);
-        element.properties.meetingBackgroundID = checkID(element.properties.meetingBackgroundID);
+        element.properties.spriteID = checkID(readProperty(element.properties, "spriteID"));
+        element.properties.meetingBackgroundID = checkID(readProperty(element.properties, "meetingBackgroundID"));
 
         // Minigames
-        for (const minigame of element.properties.minigames || [])
+        const minigames = readProperty(element.properties, "minigames");
+        for (const minigame of minigames || [])
             minigame.spriteID = checkID(minigame.spriteID);
 
         // Sounds
-        for (const sound of element.properties.sounds || [])
+        const sounds = readProperty(element.properties, "sounds");
+        for (const sound of sounds || [])
             sound.dataID = checkID(sound.dataID);
 
         // Animations
-        for (const animation of element.properties.animations || [])
+        const animations = readProperty(element.properties, "animations");
+        for (const animation of animations || [])
             for (const frame of animation.frames)
                 frame.spriteID = checkID(frame.spriteID) || frame.spriteID;
     }
-
-    // Update Sprite Atlases
-    const allSpriteAtlases = Object.values(map.spriteAtlases);
-    for (const atlas of allSpriteAtlases)
-        atlas.assetID = checkID(atlas.assetID) || atlas.assetID;
 
     // Delete old asset
     deleteAsset(fromID);

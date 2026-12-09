@@ -7,10 +7,11 @@ import ElementPropSwitch from "../input/elementProps/ElementPropSwitch";
 import {HighlightAlt} from "@mui/icons-material";
 import useIsSelectedElemType from "@editor/selection/useIsSelectedElemType";
 import {selectedElementAtom} from "@editor/selection/stores/elementSelectionStore";
+import {readProperty} from "@editor/document/properties/readProperty";
 
 const hasColliderAtom = atom((get) => {
     const element = get(selectedElementAtom);
-    return element?.properties.colliders !== undefined && element.properties.colliders.length > 0;
+    return (readProperty(element?.properties, "colliders")?.length ?? 0) > 0;
 });
 
 export default function RoomPanel() {

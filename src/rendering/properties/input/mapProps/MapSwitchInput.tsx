@@ -4,10 +4,12 @@ import {docPropertiesAtom} from "@editor/document/documentStore";
 import {Checkbox, ListItem, ListItemButton, ListItemIcon, ListItemText} from "@mui/material";
 import {useAtom} from "jotai";
 import {setMapProperty} from "@editor/document/mapPropertyCommands";
+import {BooleanPropertyKey} from "@editor/document/properties/PropertiesTable";
+import {readProperty} from "@editor/document/properties/readProperty";
 
 export interface MapSwitchInputProps {
     name: string;
-    prop?: keyof LIMapProperties;
+    prop?: Extract<keyof LIMapProperties, BooleanPropertyKey>;
     defaultValue: boolean;
 
     icon?: React.ReactNode;
@@ -19,7 +21,7 @@ export default function MapSwitchInput(props: MapSwitchInputProps) {
     const value = React.useMemo(() => {
         if (props.prop === undefined)
             return false;
-        return (properties[props.prop] as boolean) ?? props.defaultValue;
+        return readProperty(properties, props.prop) ?? props.defaultValue;
     }, [properties, props.prop, props.defaultValue]);
 
     const onChange = React.useCallback((e: React.ChangeEvent<HTMLInputElement>) => {

@@ -6,6 +6,7 @@ import useMapElementRef from "../element/useMapElementRef";
 import TickingGraphics from "../common/TickingGraphics";
 import getOffsetFromElement from "../utils/getOffsetFromElement";
 import {useElement} from "@editor/document/elements/useElement";
+import {readProperty} from "@editor/document/properties/readProperty";
 
 export interface FloatingOverlayProps {
     elementID: GUID;
@@ -15,7 +16,7 @@ export default function FloatingPathOverlay(props: FloatingOverlayProps) {
     const element = useElement(props.elementID);
     const mapElementRef = useMapElementRef(props.elementID);
 
-    const height = element?.properties.floatingHeight ?? DEFAULT_FLOATING_HEIGHT;
+    const height = readProperty(element?.properties, "floatingHeight") ?? DEFAULT_FLOATING_HEIGHT;
 
     if (!element || element.type !== "util-blankfloat")
         return null;

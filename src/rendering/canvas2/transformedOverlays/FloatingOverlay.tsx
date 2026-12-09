@@ -7,6 +7,7 @@ import StaticMapElement from "../element/StaticMapElement";
 import {Container} from "pixi.js";
 import {useTick} from "@pixi/react";
 import {useElement} from "@editor/document/elements/useElement";
+import {readProperty} from "@editor/document/properties/readProperty";
 
 export interface FloatingOverlayProps {
     elementID: GUID;
@@ -17,8 +18,8 @@ export default function FloatingOverlay(props: FloatingOverlayProps) {
     const containerRef = React.useRef<Container>(null);
     const mapElementRef = useMapElementRef(props.elementID);
 
-    const height = element?.properties.floatingHeight ?? DEFAULT_FLOATING_HEIGHT;
-    const speed = element?.properties.floatingSpeed ?? DEFAULT_FLOATING_SPEED;
+    const height = readProperty(element?.properties, "floatingHeight") ?? DEFAULT_FLOATING_HEIGHT;
+    const speed = readProperty(element?.properties, "floatingSpeed") ?? DEFAULT_FLOATING_SPEED;
 
     useTick(() => {
         if (!containerRef.current ||

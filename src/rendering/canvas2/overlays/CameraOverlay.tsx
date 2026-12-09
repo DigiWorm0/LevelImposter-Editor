@@ -2,6 +2,7 @@ import GUID from "@shared/types/GUID";
 import {DEFAULT_CAM_ASPECT, DEFAULT_CAM_SIZE, DEFAULT_DISPLAY_HEIGHT, DEFAULT_DISPLAY_WIDTH, SECONDARY_CAM_ASPECT} from "@/db/elementDefaults";
 import {UNITY_SCALE} from "@editor/viewport/coordinates";
 import {useElement} from "@editor/document/elements/useElement";
+import {readProperty} from "@editor/document/properties/readProperty";
 
 export interface CameraOverlayProps {
     elementID: GUID;
@@ -11,15 +12,15 @@ export default function CameraOverlay(props: CameraOverlayProps) {
     const element = useElement(props.elementID);
 
     // Camera Properties
-    const camXOffset = element?.properties.camXOffset ?? 0;
-    const camYOffset = element?.properties.camYOffset ?? 0;
-    const camZoom = element?.properties.camZoom ?? DEFAULT_CAM_SIZE / 2;
+    const camXOffset = readProperty(element?.properties, "camXOffset") ?? 0;
+    const camYOffset = readProperty(element?.properties, "camYOffset") ?? 0;
+    const camZoom = readProperty(element?.properties, "camZoom") ?? DEFAULT_CAM_SIZE / 2;
 
     // Aspect Ratio
     let aspectRatio = DEFAULT_CAM_ASPECT;
     if (element?.type === "util-display") {
-        const displayWidth = element.properties.displayWidth ?? DEFAULT_DISPLAY_WIDTH;
-        const displayHeight = element.properties.displayHeight ?? DEFAULT_DISPLAY_HEIGHT;
+        const displayWidth = readProperty(element.properties, "displayWidth") ?? DEFAULT_DISPLAY_WIDTH;
+        const displayHeight = readProperty(element.properties, "displayHeight") ?? DEFAULT_DISPLAY_HEIGHT;
         aspectRatio = displayWidth / displayHeight;
     }
 

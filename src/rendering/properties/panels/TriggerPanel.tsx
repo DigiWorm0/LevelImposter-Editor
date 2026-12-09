@@ -12,6 +12,7 @@ import {HighlightAlt, SettingsInputAntenna, Shuffle} from "@mui/icons-material";
 import {useAtom, useAtomValue} from "jotai";
 import {selectedElementAtom} from "@editor/selection/stores/elementSelectionStore";
 import {selectedTriggerIDAtom} from "@editor/selection/stores/triggerSelectionStore";
+import {readProperty} from "@editor/document/properties/readProperty";
 
 const CLIENT_SIDE_TYPES = [
     "util-triggerarea",
@@ -32,18 +33,23 @@ export default function TriggerPanel() {
     const triggerOutputs = React.useMemo(() => {
         if ((selectedElem?.type ?? "") in OutputTriggerDB)
             return OutputTriggerDB[(selectedElem?.type ?? "") as keyof typeof OutputTriggerDB];
+
+        const triggerCount = readProperty(selectedElem?.properties, "triggerCount") ?? 2;
         if (selectedElem?.type == "util-triggerrand")
-            return Array.from({length: selectedElem.properties.triggerCount ?? 2}, (_, i) => `onRandom ${i + 1}`);
+            return Array.from(
+                {length: triggerCount},
+                (_, i) => `onRandom ${i + 1}`
+            );
     }, [selectedElem]);
 
     // If the selected element has a collider
-    const hasCollider = React.useMemo(() => {
-        return (selectedElem?.properties?.colliders?.length ?? 0) > 0;
-    }, [selectedElem]);
+    const colliders = readProperty(selectedElem?.properties, "colliders") ?? [];
+    const triggers = readProperty(selectedElem?.properties, "triggers") ?? [];
+    const hasCollider = colliders.length > 0;
 
     // Checks if a trigger is active
     const isTriggerActive = React.useCallback((triggerID: string) => {
-        const triggerObj = selectedElem?.properties?.triggers?.find((trigger) => trigger.id === triggerID);
+        const triggerObj = triggers?.find((trigger) => trigger.id === triggerID);
         return triggerObj
             && triggerObj.elemID
             && triggerObj.triggerID
@@ -51,10 +57,10 @@ export default function TriggerPanel() {
     }, [selectedElem, elementIDs]);
 
     // Gets random percentage
+    const triggerCount = readProperty(selectedElem?.properties, "triggerCount") ?? 2;
     const randomPercentage = React.useMemo(() => {
         if (selectedElem?.type !== "util-triggerrand")
             return undefined;
-        const triggerCount = selectedElem.properties.triggerCount ?? 2;
         const percentage = Math.round(1 / triggerCount * 100);
         return `${percentage}%`;
     }, [selectedElem]);

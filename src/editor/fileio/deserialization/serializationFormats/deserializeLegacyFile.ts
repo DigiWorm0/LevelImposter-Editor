@@ -5,8 +5,9 @@ import parseAssetType from "../../../assets/parseAssetType";
 import checkForMapMigrations from "../migrations/checkForMapMigrations";
 import store from "../../../../shared/store";
 import {allAssetsAtom, MapAsset} from "@editor/assets/assetsStore";
-import {convertMapToDocument} from "@editor/fileio/deserialization/convertMapToDocument";
+import {convertMapToDocument} from "@editor/fileio/deserialization/migrations/convertMapToDocument";
 import {MapDocument} from "@/editor/document/types/MapDocument";
+import {readProperty} from "@editor/document/properties/readProperty";
 
 /**
  * Deserializes a legacy .LIM/.JSON file from an ArrayBuffer
@@ -64,22 +65,25 @@ function convertLegacyMap(mapData: LIMap) {
     for (const element of mapData.elements) {
 
         // SpriteData
-        if (element.properties.spriteData != undefined) {
+        const spriteData = readProperty(element.properties, "spriteData");
+        if (spriteData != undefined) {
             console.log(`Converting SpriteData of ${element.id}`);
-            element.properties.spriteID = addAsset(element.properties.spriteData);
+            element.properties.spriteID = addAsset(spriteData);
             element.properties.spriteData = undefined;
         }
 
         // Meeting Background
-        if (element.properties.meetingBackground != undefined) {
+        const meetingBackground = readProperty(element.properties, "meetingBackground");
+        if (meetingBackground != undefined) {
             console.log(`Converting MeetingBackground of ${element.id}`);
-            element.properties.meetingBackgroundID = addAsset(element.properties.meetingBackground);
+            element.properties.meetingBackgroundID = addAsset(meetingBackground);
             element.properties.meetingBackground = undefined;
         }
 
         // Sound Data
-        if (element.properties.sounds != undefined) {
-            for (const sound of element.properties.sounds) {
+        const sounds = readProperty(element.properties, "sounds");
+        if (sounds != undefined) {
+            for (const sound of sounds) {
                 if (sound.data === undefined)
                     continue;
                 console.log(`Converting Sound of ${sound.id}`);
@@ -94,8 +98,9 @@ function convertLegacyMap(mapData: LIMap) {
         }
 
         // Minigames
-        if (element.properties.minigames != undefined) {
-            for (const minigame of element.properties.minigames) {
+        const minigames = readProperty(element.properties, "minigames");
+        if (minigames != undefined) {
+            for (const minigame of minigames) {
                 if (minigame.spriteData != undefined) {
                     console.log(`Converting Minigame of ${minigame.id}`);
                     minigame.spriteID = addAsset(minigame.spriteData);

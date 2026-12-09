@@ -11,9 +11,10 @@ import {
     publishThumbnailAtom
 } from "@editor/firebase/publish/publishStore";
 import {documentAtom} from "@editor/document/documentStore";
-import {MapProperties} from "@editor/document/types/MapProperties";
 import {MapDocument} from "@editor/document/types/MapDocument";
 import {EmptyGUID, generateGUID} from "@/shared/types/GUID";
+import {PropertiesTable} from "@editor/document/properties/PropertiesTable";
+import {readProperty} from "@editor/document/properties/readProperty";
 
 const MAX_VALUE = 2147483647;
 
@@ -34,14 +35,14 @@ export const publishMap = async (onProgress: (percent: number) => void) => {
     await uploadMapFile(modifiedMap, onProgress);
     if (thumbnail)
         modifiedMap.properties.thumbnailURL = await uploadMapThumbnail(
-            modifiedMap.properties.id ?? EmptyGUID,
+            readProperty(modifiedMap.properties, "id") ?? EmptyGUID,
             thumbnail,
             onProgress
         );
 
     // Post Metadata
     await postMapMetadata(modifiedMap);
-    return modifiedMap.properties.id ?? EmptyGUID;
+    return readProperty(modifiedMap.properties, "id") ?? EmptyGUID;
 };
 
 const checkUserPermissions = () => {
@@ -55,7 +56,7 @@ const checkUserPermissions = () => {
         throw new Error(t("publish.errorEmailNotVerified"));
 };
 
-const getModifiedMapProperties = (properties: MapProperties): MapProperties => {
+const getModifiedMapProperties = (properties: PropertiesTable): PropertiesTable => {
     const user = store.get(currentUserAtom);
     const publishTargetID = store.get(publishTargetIDAtom);
     const remixID = store.get(publishRemixIDAtom);
@@ -68,7 +69,7 @@ const getModifiedMapProperties = (properties: MapProperties): MapProperties => {
         idVersion: Math.round(Math.random() * MAX_VALUE),
         remixOf: remixID ?? undefined,
         authorID: user?.uid ?? "",
-        authorName: properties.authorName || user?.displayName || "Anonymous",
+        authorName: readProperty(properties, "authorName") || user?.displayName || "Anonymous",
         createdAt: new Date().getTime(),
         thumbnailURL: undefined,
         isVerified: false,
@@ -101,13 +102,13 @@ const uploadMapFile = async (
     if (!user)
         throw new Error("User not logged in");
 
-    const mapStorageRef = ref(storage, `maps/${user.uid}/${map.properties.id ?? EmptyGUID}.lim2`);
+    const mapStorageRef = ref(storage, `maps/${user.uid}/${readProperty(map.properties, "id") ?? EmptyGUID}.lim2`);
     const mapBytes = await serializeCompressedLIMFile(map);
     await uploadFileToStorage(mapStorageRef, mapBytes, onProgress);
 };
 
 // Posts the map metadata to Firestore
-const postMapMetadata = async (map: MapProperties) => {
+const postMapMetadata = async (map: MapDocument) => {
     // Collapse `LIMap` to `LIMetadata`
     // Removes unnecessary data from the map
     // const mapMetadata: LIMetadata = {

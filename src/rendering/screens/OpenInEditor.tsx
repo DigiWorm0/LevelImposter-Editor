@@ -6,22 +6,25 @@ import React from "react";
 import {useAtomValue} from "jotai";
 import {EmptyGUID} from "@/shared/types/GUID";
 import {isEmbedded} from "@editor/url/getEmbedFromURL";
+import {getMapIDFromURL} from "@editor/url/getMapIDFromURL";
+import {readProperty} from "@editor/document/properties/readProperty";
 
 export default function OpenInEditor() {
     const docProperties = useAtomValue(docPropertiesAtom);
+    const mapID = React.useMemo(() => getMapIDFromURL(), []);
     const {t} = useTranslation();
 
     const url = React.useMemo(() => {
         const url = new URL(window.location.href);
         url.searchParams.delete("embed");
-        url.searchParams.set("id", docProperties.id ?? EmptyGUID);
+        url.searchParams.set("id", mapID ?? EmptyGUID);
         return url.toString();
     }, [docProperties]);
 
-    if (!isEmbedded || docProperties.id === EmptyGUID)
+    if (!isEmbedded || !mapID)
         return null;
 
-    const canRemix = docProperties.canRemix !== false;
+    const canRemix = readProperty(docProperties, "canRemix") ?? true;
 
     return (
         <div

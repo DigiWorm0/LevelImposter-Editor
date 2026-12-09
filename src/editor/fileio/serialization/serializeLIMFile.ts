@@ -1,7 +1,6 @@
 import {toUTF8} from "./toUTF8";
 import store from "../../../shared/store";
 import {allAssetsAtom} from "@editor/assets/assetsStore";
-import {convertDocumentToMap} from "@editor/fileio/serialization/convertDocumentToMap";
 import {MapDocument} from "@editor/document/types/MapDocument";
 
 /**
@@ -13,8 +12,7 @@ export default async function serializeLIMFile(doc: MapDocument): Promise<Uint8A
     const assets = store.get(allAssetsAtom); // TODO: Separate getter to get serializable assets
 
     // Serialize JSON
-    const map = convertDocumentToMap(doc);
-    const jsonString = toUTF8(JSON.stringify({...map, assets: undefined}));
+    const jsonString = toUTF8(JSON.stringify(doc));
     const jsonLength = jsonString.length;
 
     // Create Data Array

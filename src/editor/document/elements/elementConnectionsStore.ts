@@ -3,6 +3,7 @@ import GUID, {MaybeGUID} from "@shared/types/GUID";
 import {atom} from "jotai";
 import {elementAtomFamily} from "@editor/document/elements/useElement";
 import {elementIDsAtom} from "@editor/document/elements/useElementIDs";
+import {readProperty} from "@editor/document/properties/readProperty";
 
 export const outboundConnectionIDsAtomFamily = atomFamily((elemID: MaybeGUID) => atom(get => {
     const elem = get(elementAtomFamily(elemID));
@@ -10,18 +11,18 @@ export const outboundConnectionIDsAtomFamily = atomFamily((elemID: MaybeGUID) =>
         return [];
 
     return [
-        elem.properties.leftVent,
-        elem.properties.middleVent,
-        elem.properties.rightVent,
-        elem.properties.teleporter,
-        elem.properties.parent,
-        elem.properties.doorA,
-        elem.properties.doorB,
-        elem.properties.triggerGateValueID,
-        elem.properties.comparatorValueID1,
-        elem.properties.comparatorValueID2,
-        ...(elem.properties.triggers?.map(t => t.elemID) || []),
-        ...(elem.properties.animTargets?.map(t => t.id) || [])
+        readProperty(elem.properties, "leftVent"),
+        readProperty(elem.properties, "middleVent"),
+        readProperty(elem.properties, "rightVent"),
+        readProperty(elem.properties, "teleporter"),
+        readProperty(elem.properties, "parent"),
+        readProperty(elem.properties, "doorA"),
+        readProperty(elem.properties, "doorB"),
+        readProperty(elem.properties, "triggerGateValueID"),
+        readProperty(elem.properties, "comparatorValueID1"),
+        readProperty(elem.properties, "comparatorValueID2"),
+        ...(readProperty(elem.properties, "triggers")?.map(t => t.elemID) || []),
+        ...(readProperty(elem.properties, "animTargets")?.map(t => t.id) || [])
     ].filter(id => id != undefined) as GUID[];
 }));
 

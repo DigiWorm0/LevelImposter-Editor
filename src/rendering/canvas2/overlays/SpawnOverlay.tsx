@@ -3,6 +3,7 @@ import {DEFAULT_SPAWN_RANGE, SPAWN_PLAYER_COUNT} from "@/db/elementDefaults";
 import {UNITY_SCALE} from "@editor/viewport/coordinates";
 import useTextureOfType from "@/rendering/canvas2/hooks/texture/useTextureOfType";
 import {useElement} from "@editor/document/elements/useElement";
+import {readProperty} from "@editor/document/properties/readProperty";
 
 export interface SpawnOverlayProps {
     elementID: GUID;
@@ -12,8 +13,8 @@ export default function SpawnOverlay(props: SpawnOverlayProps) {
     const element = useElement(props.elementID);
     const sprite = useTextureOfType("util-dummy");
 
-    const isSpawningDummies = element?.properties.spawnDummies ?? false;
-    const radius = element?.properties.range ?? DEFAULT_SPAWN_RANGE;
+    const isSpawningDummies = readProperty(element?.properties, "spawnDummies") ?? false;
+    const radius = readProperty(element?.properties, "range") ?? DEFAULT_SPAWN_RANGE;
     const dummyArray = new Array(SPAWN_PLAYER_COUNT).fill(0);
 
     if (!sprite || sprite.destroyed)

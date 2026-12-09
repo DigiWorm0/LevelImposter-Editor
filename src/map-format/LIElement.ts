@@ -1,5 +1,5 @@
 import GUID from "@shared/types/GUID";
-import LIProperties from "./LIProperties";
+import {PropertiesTable} from "@editor/document/properties/PropertiesTable";
 
 export default interface LIElement {
     id: GUID;
@@ -14,5 +14,5 @@ export default interface LIElement {
     xScale: number;
     yScale: number;
     rotation: number;
-    properties: LIProperties;
+    properties: PropertiesTable;
 }

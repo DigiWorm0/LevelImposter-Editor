@@ -7,6 +7,7 @@ import store from "@shared/store";
 import GUID from "@shared/types/GUID";
 import LISpriteAnimation from "@/map-format/LISpriteAnimation";
 import {zipAsync} from "@shared/utils/zipAsync";
+import {readProperty} from "@editor/document/properties/readProperty";
 
 export const downloadSpriteAnimsAsZIP = async (
     elementID: GUID,
@@ -17,7 +18,7 @@ export const downloadSpriteAnimsAsZIP = async (
         throw new Error(`Element with ID ${elementID} not found`);
 
     // Get all animations for element
-    const animations = element.properties.animations || [];
+    const animations = readProperty(element.properties, "animations") || [];
 
     // Serialize Assets
     const allAssets: AsyncZippable = {};

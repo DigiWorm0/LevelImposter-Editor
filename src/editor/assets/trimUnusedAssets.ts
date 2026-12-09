@@ -2,18 +2,19 @@ import {deleteAsset} from "./deleteAsset";
 import store from "../../shared/store";
 import {allAssetsAtom} from "./assetsStore";
 import {docSpriteAtlasesAtom, documentAtom} from "../document/documentStore";
+import {readProperty} from "@editor/document/properties/readProperty";
 
 export const trimUnusedAssets = () => {
     const currentDocument = store.get(documentAtom);
     const allElements = Object.values(currentDocument.elements);
 
     // Get All Used Asset IDs
-    const spriteIDs = allElements.map((e) => e.properties.spriteID);
-    const meetingSpriteIDs = allElements.map((e) => e.properties.meetingBackgroundID);
-    const minigameIDs = allElements.map((e) => e.properties.minigames?.map((m) => m.spriteID)).flat();
-    const soundIDs = allElements.map((e) => e.properties.sounds?.map((s) => s.dataID)).flat();
+    const spriteIDs = allElements.map((e) => readProperty(e.properties, "spriteID"));
+    const meetingSpriteIDs = allElements.map((e) => readProperty(e.properties, "meetingBackgroundID"));
+    const minigameIDs = allElements.map((e) => readProperty(e.properties, "minigames")?.map((m) => m.spriteID)).flat();
+    const soundIDs = allElements.map((e) => readProperty(e.properties, "sounds")?.map((s) => s.dataID)).flat();
     const animationSpriteIDs = allElements?.map(elem =>
-        elem.properties.animations?.map(anim =>
+        readProperty(elem.properties, "animations")?.map(anim =>
             anim.frames?.map(frame => frame.spriteID)).flat()
     ).flat() || [];
 

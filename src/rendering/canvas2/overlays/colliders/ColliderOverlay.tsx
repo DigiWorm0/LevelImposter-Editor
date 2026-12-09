@@ -10,6 +10,7 @@ import {useAtomValue} from "jotai";
 import {selectedColliderIDAtom} from "@editor/selection/stores/colliderSelectionStore";
 import {useElement} from "@editor/document/elements/useElement";
 import {settingsAtom} from "@editor/settings/settingsStore";
+import {readProperty} from "@editor/document/properties/readProperty";
 
 export interface ColliderOverlayProps {
     elementID: GUID;
@@ -101,7 +102,7 @@ export default function ColliderOverlay(props: ColliderOverlayProps) {
         return null;
     if (!element)
         return null;
-    return element.properties.colliders?.map((collider) => (
+    return readProperty(element.properties, "colliders")?.map((collider) => (
         <TickingGraphics
             key={collider.id}
             draw={(g) => {

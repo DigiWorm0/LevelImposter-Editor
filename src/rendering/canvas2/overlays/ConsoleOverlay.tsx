@@ -3,6 +3,7 @@ import {DEFAULT_CONSOLE_RANGE, DEFAULT_SPORE_RANGE, VENT_CONSOLE_RANGE} from "@/
 import {UNITY_SCALE} from "@editor/viewport/coordinates";
 import getIsElementInteractable from "@editor/document/elements/types/getIsElementInteractable";
 import {useElement} from "@editor/document/elements/useElement";
+import {readProperty} from "@editor/document/properties/readProperty";
 
 export interface ConsoleOverlayProps {
     elementID: GUID;
@@ -14,13 +15,13 @@ export default function ConsoleOverlay(props: ConsoleOverlayProps) {
     const isDoor = element?.type?.startsWith("sab-door");
     const isSpore = element?.type === "util-spore";
     const isVent = element?.type?.startsWith("util-vent");
-    const radius = element?.properties.range ?? (
+    const radius = readProperty(element?.properties, "range") ?? (
         isVent ? VENT_CONSOLE_RANGE :
             isSpore ? DEFAULT_SPORE_RANGE :
                 DEFAULT_CONSOLE_RANGE
     );
 
-    const angle = element?.properties.onlyFromBelow ? Math.PI : Math.PI * 2;
+    const angle = readProperty(element?.properties, "onlyFromBelow") ? Math.PI : Math.PI * 2;
     const isConsole = getIsElementInteractable(element?.type || "") || isDoor;
 
     if (!element || !isConsole)

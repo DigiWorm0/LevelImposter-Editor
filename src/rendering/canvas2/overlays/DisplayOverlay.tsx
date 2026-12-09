@@ -4,6 +4,7 @@ import TickingGraphics from "../common/TickingGraphics";
 import getOffsetFromElement from "../utils/getOffsetFromElement";
 import useMapElementRef from "../element/useMapElementRef";
 import {useElement} from "@editor/document/elements/useElement";
+import {readProperty} from "@editor/document/properties/readProperty";
 
 export interface DisplayOverlayProps {
     elementID: GUID;
@@ -13,8 +14,8 @@ export default function DisplayOverlay(props: DisplayOverlayProps) {
     const element = useElement(props.elementID);
     const mapElementRef = useMapElementRef(props.elementID);
 
-    const camHeight = element?.properties.displayHeight ?? DEFAULT_DISPLAY_HEIGHT;
-    const camWidth = element?.properties.displayWidth ?? DEFAULT_DISPLAY_WIDTH;
+    const camHeight = readProperty(element?.properties, "displayHeight") ?? DEFAULT_DISPLAY_HEIGHT;
+    const camWidth = readProperty(element?.properties, "displayWidth") ?? DEFAULT_DISPLAY_WIDTH;
 
     if (!element || element.type !== "util-display")
         return null;

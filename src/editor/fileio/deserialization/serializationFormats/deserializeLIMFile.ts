@@ -3,7 +3,7 @@ import GUID from "@shared/types/GUID";
 import parseAssetType from "../../../assets/parseAssetType";
 import store from "../../../../shared/store";
 import {allAssetsAtom, MapAsset} from "@editor/assets/assetsStore";
-import {convertMapToDocument} from "@editor/fileio/deserialization/convertMapToDocument";
+import {convertMapToDocument} from "@editor/fileio/deserialization/migrations/convertMapToDocument";
 import {MapDocument} from "@editor/document/types/MapDocument";
 
 /**

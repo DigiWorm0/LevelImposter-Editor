@@ -5,6 +5,7 @@ import TickingGraphics from "../common/TickingGraphics";
 import getOffsetFromElement from "../utils/getOffsetFromElement";
 import useMapElementRef from "../element/useMapElementRef";
 import {useElement} from "@editor/document/elements/useElement";
+import {readProperty} from "@editor/document/properties/readProperty";
 
 export interface PlatformOverlayProps {
     elementID: GUID;
@@ -17,14 +18,12 @@ export default function PlatformPathOverlay(props: PlatformOverlayProps) {
     if (!element || !element.type.startsWith("util-platform"))
         return null;
 
-    const {
-        platformYOffset,
-        platformXOffset,
-        platformXEntranceOffset,
-        platformYEntranceOffset,
-        platformXExitOffset,
-        platformYExitOffset,
-    } = element.properties;
+    const platformYOffset = readProperty(element.properties, "platformYOffset");
+    const platformXOffset = readProperty(element.properties, "platformXOffset");
+    const platformXEntranceOffset = readProperty(element.properties, "platformXEntranceOffset");
+    const platformYEntranceOffset = readProperty(element.properties, "platformYEntranceOffset");
+    const platformXExitOffset = readProperty(element.properties, "platformXExitOffset");
+    const platformYExitOffset = readProperty(element.properties, "platformYExitOffset");
 
 
     const xOffset = platformXOffset ?? DEFAULT_PLATFORM_OFFSET;

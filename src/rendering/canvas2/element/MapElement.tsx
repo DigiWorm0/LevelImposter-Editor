@@ -1,6 +1,6 @@
 import React from "react";
 import {MaybeGUID} from "@/shared/types/GUID";
-import getGlobalZFromLocalZ from "../utils/getGlobalZFromLocalZ";
+import getGlobalZFromTransform from "../utils/getGlobalZFromTransform";
 import {UNITY_SCALE} from "@editor/viewport/coordinates";
 import useElementOpacity from "./useElementOpacity";
 import degToRad from "@shared/math/degToRad";
@@ -20,6 +20,7 @@ import executeCommand from "../../../editor/history/executeCommand";
 import {moveElement} from "@editor/document/elements/moveElement";
 import {settingsAtom} from "@editor/settings/settingsStore";
 import {isEmbedded} from "@editor/url/getEmbedFromURL";
+import {readProperty} from "@editor/document/properties/readProperty";
 
 export interface MapElementProps {
     elementID: MaybeGUID;
@@ -34,10 +35,11 @@ export default function MapElement(props: MapElementProps) {
     const containerRef = useMapElementRef(props.elementID);
 
     const isColliderSelected = useAtomValue(isColliderSelectedAtom);
-    const isVisible = element?.properties.isVisible ?? true;
+    const isVisible = readProperty(element?.properties, "isVisible") ?? true;
+    const color = readProperty(element?.properties, "color") ?? "#ffffff";
 
     const isListening = !isColliderSelected && !isEmbedded && isVisible;
-    const isLocked = !isListening || element?.properties.isLocked;
+    const isLocked = !isListening || readProperty(element?.properties, "isLocked");
 
     // Check if sprite is loaded
     if (!element || !props.elementID)
@@ -46,12 +48,12 @@ export default function MapElement(props: MapElementProps) {
     return (
         <Draggable
             id={props.elementID}
-            x={element.x * UNITY_SCALE}
-            y={-element.y * UNITY_SCALE}
-            zIndex={-getGlobalZFromLocalZ(element.z, element.y)}
-            xScale={element.xScale}
-            yScale={element.yScale}
-            rotation={-degToRad(element.rotation)}
+            x={element.transform.x * UNITY_SCALE}
+            y={-element.transform.y * UNITY_SCALE}
+            zIndex={-getGlobalZFromTransform(element.transform)}
+            xScale={element.transform.xScale}
+            yScale={element.transform.yScale}
+            rotation={-degToRad(element.transform.rotation)}
 
             gridSnapResolution={isGridSnapEnabled ? gridSnapResolution * UNITY_SCALE : undefined}
             selected={isSelected}
@@ -91,13 +93,13 @@ export default function MapElement(props: MapElementProps) {
                 {sprite && (
                     <pixiSprite
                         texture={sprite}
-                        tint={element.properties.color}
+                        tint={color}
 
                         anchor={0.5}
                         x={0}
                         y={0}
                         alpha={opacity}
-                        cursor={element.properties.isLocked ? "default" : "pointer"}
+                        cursor={readProperty(element.properties, "isLocked") ? "default" : "pointer"}
 
                         eventMode={isListening ? "static" : "none"}
                         onMouseEnter={() => mapElementEventEmitter.emit("mouseOver", element.id)}
