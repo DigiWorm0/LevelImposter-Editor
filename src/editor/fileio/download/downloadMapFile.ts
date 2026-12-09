@@ -7,7 +7,7 @@ import serializeLIMFile from "@editor/fileio/serialization/serializeLIMFile";
 import convertDocumentToMap from "@editor/fileio/serialization/convertDocumentToMap";
 
 export const downloadMapFile = async (
-    format: "standard" | "compressed" = "standard"
+    format: "signature" | "compressed" = "compressed"
 ) => {
     // Trim Assets before save
     trimUnusedAssets();

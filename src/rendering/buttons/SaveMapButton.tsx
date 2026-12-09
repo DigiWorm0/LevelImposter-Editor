@@ -4,18 +4,21 @@ import {CircularProgress, IconButton, Tooltip} from "@mui/material";
 import {Save} from "@mui/icons-material";
 import useToaster from "../toast/useToaster";
 import {downloadMapFile} from "@editor/fileio/download/downloadMapFile";
+import {useAtomValue} from "jotai";
+import {settingsAtom} from "@editor/settings/settingsStore";
 
 export default function SaveMapButton() {
     const {t} = useTranslation();
     const toaster = useToaster();
     const [isSaving, setIsSaving] = React.useState(false);
+    const {downloadFormat} = useAtomValue(settingsAtom);
 
     const onClick = React.useCallback(() => {
         setIsSaving(true);
-        downloadMapFile("standard")
+        downloadMapFile(downloadFormat)
             .catch(toaster.error)
             .finally(() => setIsSaving(false));
-    }, [toaster]);
+    }, [downloadFormat, toaster]);
 
     return (
         <Tooltip title={t("map.save")}>

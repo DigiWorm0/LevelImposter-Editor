@@ -794,7 +794,6 @@
     "new": "New Map",
     "play": "Play Map",
     "save": "Save Map",
-    "saveCompressed": "Save (Compressed)",
     "edit": "Edit Map",
     "unlisted": "Unlisted",
     "verified": "Featured",
@@ -888,11 +887,13 @@
   "settings": {
     "experimentalInfo": "This feature is experimental and may not work as expected.",
     "colliders": "Colliders",
+    "fileExport": "File Export",
     "animation": "Animation",
     "scenegraph": "Scene Graph",
     "canvas": "Canvas",
     "inspector": "Inspector",
     "experimental": "Experimental",
+    "spriteAnim": "Sprite Animation",
     "ui": "User Interface",
     "grid": "Grid",
     "triggers": "Triggers",
@@ -932,7 +933,10 @@
       "autoConvertGIFToAnimation": "Auto-Convert GIFs to Sprite Animations",
       "errorAutoEncodeToDDS": "PNG/JPEG sprites will result in worse performance compared to DDS format.",
       "errorAutoConvertGIFToAnimation": "GIFs will result in worse performance compared to sprite animations.",
-      "hideGroups": "Hide Group Icons"
+      "hideGroups": "Hide Group Icons",
+      "downloadFormat": "Download Format",
+      "compressed": "Compressed",
+      "signature": "Signature"
     },
     "map": {
       "title": "Map",

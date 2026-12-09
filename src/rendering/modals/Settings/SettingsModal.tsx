@@ -5,6 +5,7 @@ import SettingsNumericInput from "../../properties/input/settings/SettingsNumeri
 import SettingsLocalizationInput from "../../properties/input/select/SettingsLocalizationInput";
 import GenericModal from "../GenericModal";
 import SettingsPercentInput from "../../properties/input/settings/SettingsPercentInput";
+import SettingsDownloadFormatInput from "../../properties/input/settings/SettingsDownloadFormatInput";
 import {
     AdsClick,
     Animation,
@@ -50,6 +51,10 @@ export default function SettingsModal(props: SettingsModalProps) {
             title={t("settings.interface.title") as string}
         >
             <SettingsLocalizationInput/>
+            <SettingsHeader>
+                {t("settings.fileExport")}
+            </SettingsHeader>
+            <SettingsDownloadFormatInput/>
             <SettingsHeader>
                 {t("settings.colliders")}
             </SettingsHeader>

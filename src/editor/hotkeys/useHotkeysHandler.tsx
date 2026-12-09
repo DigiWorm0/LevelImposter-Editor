@@ -102,8 +102,7 @@ export default function useHotkeysHandler() {
     useFocusedHotkeys("backspace", deleteSelected, Scope.Canvas, Scope.SceneGraph);
 
     // Save
-    useFocusedHotkeys("ctrl+s", () => downloadMapFile("standard"));
-    useFocusedHotkeys("ctrl+shift+s", () => downloadMapFile("compressed"));
+    useFocusedHotkeys("ctrl+s", () => downloadMapFile(settings.downloadFormat));
 
     // Undo/Redo
     useFocusedHotkeys("ctrl+z", undo);

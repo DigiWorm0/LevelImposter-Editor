@@ -19,6 +19,7 @@ export interface EditorSettings {
     isAudioDownmixEnabled: boolean;
     autoEncodeToDDS: boolean;
     autoConvertGIFToAnimation: boolean;
+    downloadFormat: "compressed" | "signature";
     editType: boolean;
     showConnectionArrows: boolean;
     connectionArrowHeadSize: number;
@@ -47,6 +48,7 @@ export const DefaultEditorSettings: EditorSettings = {
     isAudioDownmixEnabled: true,
     autoEncodeToDDS: false,
     autoConvertGIFToAnimation: true,
+    downloadFormat: "compressed",
     editType: false,
     showConnectionArrows: true,
     connectionArrowHeadSize: 10,
