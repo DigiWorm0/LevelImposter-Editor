@@ -19,12 +19,11 @@ export function redo() {
 function movePatchHead(action: "undo" | "redo") {
     const allPatches = store.get(allPatchesAtom);
     const patchHeadIndex = store.get(patchHeadIndexAtom);
-    const headDelta = action === "undo" ? -1 : 1;
-    if (patchHeadIndex + headDelta < 0 ||
-        patchHeadIndex + headDelta >= allPatches.length)
+    const patchIndex = action === "undo" ? patchHeadIndex : patchHeadIndex + 1;
+    if (action === "undo" ? patchIndex < 0 : patchIndex >= allPatches.length)
         return;
 
-    const currentPatch = allPatches[patchHeadIndex];
+    const currentPatch = allPatches[patchIndex];
     const currentDocument = store.get(documentAtom);
 
     const nextDocument = applyPatches(
@@ -32,6 +31,6 @@ function movePatchHead(action: "undo" | "redo") {
         action === "undo" ? currentPatch.inversePatches : currentPatch.patches,
     );
 
-    store.set(patchHeadIndexAtom, patchHeadIndex + headDelta);
+    store.set(patchHeadIndexAtom, action === "undo" ? patchHeadIndex - 1 : patchHeadIndex + 1);
     store.set(documentAtom, nextDocument);
 }

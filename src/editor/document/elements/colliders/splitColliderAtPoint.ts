@@ -27,7 +27,7 @@ export const splitColliderAtPoint = (pointIndex: number): EditorCommand => map =
     const secondCollider: LICollider = {
         ...selectedCollider,
         id: generateGUID(),
-        name: `${selectedCollider.name} (split)`,
+        name: `${selectedCollider.name ?? "Collider"} (split)`,
         points: selectedCollider.points
             .slice(pointIndex + 1)
             .map(point => ({...point}))
