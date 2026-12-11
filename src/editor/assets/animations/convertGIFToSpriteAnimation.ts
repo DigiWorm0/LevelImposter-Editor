@@ -5,8 +5,10 @@ import {generateGUID, MaybeGUID} from "@shared/types/GUID";
 import canvasToBitmap from "@editor/assets/dds/canvasToBitmap";
 import {encodeBitmapToDDS} from "@editor/assets/dds/convertImageToDDS";
 import {createAsset} from "@editor/assets/createAsset";
+import executeCommand from "@editor/history/executeCommand";
 import store from "@shared/store";
-import {assetsAtomFamily} from "@editor/assets/assetsStore";
+
+import {assetsAtomFamily} from "@editor/document/assets/useAsset";
 
 /**
  * Converts a GIF Blob to a LISpriteAnimation
@@ -107,7 +109,7 @@ async function gifFrameToSpriteAnimationFrame(
     const ddsBlob = encodeBitmapToDDS(bitmapData);
 
     // Create an asset for the frame
-    const asset = createAsset("image/dds", ddsBlob);
+    const asset = executeCommand(createAsset("image/dds", ddsBlob));
 
     // Add frame to animation frames
     return {

@@ -4,7 +4,8 @@ import GUID from "@shared/types/GUID";
 import {VolumeUp} from "@mui/icons-material";
 import dataSizeToString from "@shared/utils/dataSizeToString";
 import {useAtomValue} from "jotai";
-import {assetsAtomFamily} from "@editor/assets/assetsStore";
+
+import {assetsAtomFamily} from "@editor/document/assets/useAsset";
 
 export interface SoundAssetModalButtonProps {
     id: GUID;

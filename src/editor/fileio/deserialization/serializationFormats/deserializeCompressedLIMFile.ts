@@ -3,10 +3,8 @@ import {unzipSync} from "fflate";
 import GUID from "@shared/types/GUID";
 import parseAssetType from "../../../assets/parseAssetType";
 import checkForMapMigrations from "../migrations/checkForMapMigrations";
-import store from "../../../../shared/store";
-import {allAssetsAtom, MapAsset} from "@editor/assets/assetsStore";
 import {convertMapToDocument} from "@editor/fileio/deserialization/migrations/convertMapToDocument";
-import {MapDocument} from "@editor/document/types/MapDocument";
+import {MapAsset, MapDocument} from "@editor/document/types/MapDocument";
 
 const MAP_JSON_FILENAME = "map.json";
 
@@ -28,7 +26,6 @@ export default function deserializeCompressedLIMFile(buffer: ArrayBuffer): MapDo
     const textDecoder = new TextDecoder();
     const jsonString = textDecoder.decode(jsonBuffer);
     const mapData = JSON.parse(jsonString) as LIMap;
-    const mapDocument = convertMapToDocument(mapData);
 
     // Read Assets
     const allAssets: MapAsset[] = [];
@@ -57,8 +54,8 @@ export default function deserializeCompressedLIMFile(buffer: ArrayBuffer): MapDo
     // Check for necessary migrations
     checkForMapMigrations(mapData);
 
-    // TODO: Return the assets instead of storing them locally
-    store.set(allAssetsAtom, allAssets);
-
-    return mapDocument;
+    return {
+        ...convertMapToDocument(mapData),
+        assets: Object.fromEntries(allAssets.map(asset => [asset.id, asset]))
+    };
 }

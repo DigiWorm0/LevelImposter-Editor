@@ -15,9 +15,11 @@ import LISpriteAnimation from "@/map-format/LISpriteAnimation";
 import convertGIFToSpriteAnimation from "@editor/assets/animations/convertGIFToSpriteAnimation";
 import ImageUploadDetails from "./ImageUploadDetails";
 import {createAsset} from "@editor/assets/createAsset";
-import {assetsAtomFamily, MapAsset} from "@editor/assets/assetsStore";
+import executeCommand from "@editor/history/executeCommand";
 import {useAtomValue} from "jotai";
 import {settingsAtom} from "@editor/settings/settingsStore";
+import {MapAsset} from "@editor/document/types/MapDocument";
+import {assetsAtomFamily} from "@editor/document/assets/useAsset";
 
 interface ImageUploadProps {
     name: string;
@@ -81,7 +83,7 @@ export default function ImageUpload(props: ImageUploadProps) {
         }
 
         // Create the Map Asset
-        const newAsset = createAsset(assetType, blob);
+        const newAsset = executeCommand(createAsset(assetType, blob));
         props.onUpload(newAsset);
     }, [props.onUpload, props.onUploadAnimation, settings.autoConvertGIFToAnimation, settings.autoEncodeToDDS, t]);
 

@@ -1,7 +1,6 @@
 import {deleteAsset} from "./deleteAsset";
 import store from "../../shared/store";
-import {allAssetsAtom} from "./assetsStore";
-import {documentAtom} from "../document/documentStore";
+import {docAssetsAtom, documentAtom} from "../document/documentStore";
 import {readProperty} from "@editor/document/properties/readProperty";
 
 export const trimUnusedAssets = () => {
@@ -21,7 +20,7 @@ export const trimUnusedAssets = () => {
     const usedAssetIDs = [...spriteIDs, ...meetingSpriteIDs, ...minigameIDs, ...soundIDs, ...animationSpriteIDs];
 
     // Delete Unused Assets
-    const allAssets = store.get(allAssetsAtom);
+    const allAssets = Object.values(store.get(docAssetsAtom));
     const unusedAssets = allAssets?.filter((a) => !usedAssetIDs.includes(a.id)) ?? [];
     for (const asset of unusedAssets)
         deleteAsset(asset.id);

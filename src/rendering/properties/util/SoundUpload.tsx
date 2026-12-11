@@ -9,6 +9,7 @@ import AudioEditor from "./AudioEditor";
 import {Check, CloudUpload, Delete} from "@mui/icons-material";
 import {Button, ButtonGroup, MenuItem, Select, Typography} from "@mui/material";
 import {createAsset} from "@editor/assets/createAsset";
+import executeCommand from "@editor/history/executeCommand";
 import {downmixAudio} from "@editor/assets/audio/downmixAudio";
 import duplicateBlob from "@shared/utils/duplicateBlob";
 import {generateGUID} from "@/shared/types/GUID";
@@ -41,7 +42,7 @@ export default function SoundUpload(props: SoundUploadProps) {
                 else
                     return duplicateBlob(blob);
             }).then((downmixedBlob) => {
-                const asset = createAsset("audio", downmixedBlob);
+                const asset = executeCommand(createAsset("audio", downmixedBlob));
                 props.onChange({
                     id: props.sound?.id ?? generateGUID(),
                     type: props.soundType,
@@ -60,7 +61,7 @@ export default function SoundUpload(props: SoundUploadProps) {
             const file = files[0];
             if (file.type.startsWith("audio/")) {
                 downmixAudio(file).then((downmixedBlob) => {
-                    const asset = createAsset("audio", downmixedBlob);
+                    const asset = executeCommand(createAsset("audio", downmixedBlob));
                     props.onChange({
                         id: props.sound?.id ?? generateGUID(),
                         type: props.soundType,

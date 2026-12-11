@@ -2,9 +2,9 @@ import downloadFileFromURL from "../fileio/download/downloadFileFromURL";
 import store from "../../shared/store";
 import {MaybeGUID} from "@/shared/types/GUID";
 import assetTypeToFileExtension from "./assetTypeToFileExtension";
-import {assetsAtomFamily} from "./assetsStore";
 import {textureToImageBlob} from "@editor/assets/textureToImageBlob";
 import {textureAtomFamily} from "@/rendering/canvas2/hooks/texture/useTexture";
+import {assetsAtomFamily} from "@editor/document/assets/useAsset";
 
 export const downloadRawAsset = async (assetID: MaybeGUID, fileName?: string) => {
     // Get Asset

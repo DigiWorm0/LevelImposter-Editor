@@ -171,7 +171,7 @@ export async function convertImageAssetToDDS(assetID: MaybeGUID): Promise<MaybeG
     const ddsBlob = await convertImageAssetToDDSBlob(assetID);
 
     // Create new asset ID
-    const newAsset = createAsset("image/dds", ddsBlob);
+    const newAsset = executeCommand(createAsset("image/dds", ddsBlob));
 
     // Replace all instances of the old asset in elements with the new asset ID
     executeCommand(replaceMapAsset(assetID, newAsset.id));

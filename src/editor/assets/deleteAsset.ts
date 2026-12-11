@@ -1,10 +1,11 @@
 import {MaybeGUID} from "@/shared/types/GUID";
-import {allAssetsAtom, MapAsset} from "./assetsStore";
 import store from "../../shared/store";
+import {MapAsset} from "@editor/document/types/MapDocument";
+import {documentAtom} from "@editor/document/documentStore";
 
 export const deleteAsset = (assetID: MaybeGUID) => {
-    const allAssets = store.get(allAssetsAtom);
-    const asset = allAssets.find(asset => asset.id === assetID);
+    const document = store.get(documentAtom);
+    const asset = assetID ? document.assets[assetID] : undefined;
     if (!asset)
         return;
 
@@ -12,7 +13,12 @@ export const deleteAsset = (assetID: MaybeGUID) => {
     cleanupAsset(asset);
 
     // Remove from map assets
-    store.set(allAssetsAtom, allAssets.filter(asset => asset.id !== assetID));
+    const assets = {...document.assets};
+    delete assets[asset.id];
+    store.set(documentAtom, {
+        ...document,
+        assets
+    });
 };
 
 /**

@@ -6,6 +6,7 @@ export const DefaultMapDocument: MapDocument = {
     name: "New Map",
     properties: {},
     elements: {},
+    assets: {},
     scenes: {
         [EmptyGUID]: {
             id: EmptyGUID,

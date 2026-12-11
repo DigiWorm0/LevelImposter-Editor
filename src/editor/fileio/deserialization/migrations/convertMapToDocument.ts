@@ -8,6 +8,7 @@ export const convertMapToDocument = (map: LIMap): MapDocument => {
         id: map.id,
         name: map.name,
         elements: Object.fromEntries(map.elements.map(e => [e.id, convertElement(map, e)])),
+        assets: {},
         scenes: {
             [EmptyGUID]: {
                 id: EmptyGUID,

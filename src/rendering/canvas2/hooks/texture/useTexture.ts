@@ -1,7 +1,7 @@
 import {MaybeGUID} from "@shared/types/GUID";
-import {assetsAtomFamily} from "@editor/assets/assetsStore";
 import {textureFromURLAtomFamily} from "@/rendering/canvas2/hooks/texture/useTextureFromURL";
 import cachedAtomFamily from "@shared/atomics/cachedAtomFamily";
+import {assetsAtomFamily} from "@editor/document/assets/useAsset";
 
 export const textureAtomFamily = cachedAtomFamily((assetID: MaybeGUID, get) => {
     // Get map asset

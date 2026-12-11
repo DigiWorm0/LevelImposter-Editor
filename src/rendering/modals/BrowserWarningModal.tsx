@@ -45,7 +45,8 @@ export default function BrowserWarningModal() {
             open={dialogText !== undefined}
             onClose={onDismiss}
             title={t("warning.title") as string}
-            actions={(<>
+            actions={(
+                <>
                     <Button
                         onClick={onDismiss}
                         color="primary"

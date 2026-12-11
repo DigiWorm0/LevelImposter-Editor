@@ -2,7 +2,8 @@ import {Box, Button} from "@mui/material";
 import React from "react";
 import GUID from "@shared/types/GUID";
 import {useAtomValue} from "jotai";
-import {assetsAtomFamily} from "@editor/assets/assetsStore";
+
+import {assetsAtomFamily} from "@editor/document/assets/useAsset";
 
 export interface MapAssetModalButtonProps {
     id: GUID;

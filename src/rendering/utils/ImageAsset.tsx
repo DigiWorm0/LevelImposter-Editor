@@ -1,7 +1,7 @@
 import {MaybeGUID} from "@/shared/types/GUID";
 import React from "react";
-import {assetsAtomFamily} from "@editor/assets/assetsStore";
 import {useAtomValue} from "jotai";
+import {assetsAtomFamily} from "@editor/document/assets/useAsset";
 
 export interface ImageAssetProps extends Partial<React.HTMLAttributes<HTMLImageElement>> {
     assetID: MaybeGUID;

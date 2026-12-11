@@ -1,19 +1,21 @@
 import {documentAtom} from "@editor/document/documentStore";
 import useMapThumbnailURL from "@editor/firebase/hooks/useMapThumbnailURL";
 import {useAtomValue} from "jotai";
+import MapCard from "@/rendering/utils/MapCard";
+import convertDocumentToMap from "@editor/fileio/serialization/convertDocumentToMap";
 
 export default function PublishModalUploadPreview() {
-    const map = useAtomValue(documentAtom);
+    const document = useAtomValue(documentAtom);
     const thumbnailURL = useMapThumbnailURL();
 
-    // TODO: FIX ME!
-    return null;
-    // return (
-    //     <MapCard
-    //         map={{
-    //             ...map,
-    //             thumbnailURL
-    //         }}
-    //     />
-    // );
+    const map = convertDocumentToMap(document);
+
+    return (
+        <MapCard
+            map={{
+                ...map,
+                thumbnailURL
+            }}
+        />
+    );
 }

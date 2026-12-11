@@ -5,7 +5,7 @@ import savePatch from "./savePatch";
 import {MapDocument} from "@editor/document/types/MapDocument";
 
 export type DocDraft = Draft<MapDocument>;
-export type EditorCommand = (doc: DocDraft) => void;
+export type EditorCommand<T = void> = (doc: DocDraft) => T;
 
 // Improves Immer performance at the cost of 2kb of bundle size.
 enableArrayMethods();
@@ -18,8 +18,12 @@ enablePatches();
  * Ensures that the correct state is mutated and undo/redo history is saved.
  * @param cmd - The command to execute.
  */
-export default function executeCommand(cmd: EditorCommand) {
-    executeCommands([cmd]);
+export default function executeCommand<T>(cmd: EditorCommand<T>): T {
+    let result!: T;
+    executeCommands([doc => {
+        result = cmd(doc);
+    }]);
+    return result;
 }
 
 /**

@@ -3,10 +3,8 @@ import convertOldLegacyMap from "../migrations/convertLegacyJSONMap";
 import GUID, {generateGUID} from "../../../../shared/types/GUID";
 import parseAssetType from "../../../assets/parseAssetType";
 import checkForMapMigrations from "../migrations/checkForMapMigrations";
-import store from "../../../../shared/store";
-import {allAssetsAtom, MapAsset} from "@editor/assets/assetsStore";
 import {convertMapToDocument} from "@editor/fileio/deserialization/migrations/convertMapToDocument";
-import {MapDocument} from "@/editor/document/types/MapDocument";
+import {MapAsset, MapDocument} from "@/editor/document/types/MapDocument";
 import {readProperty} from "@editor/document/properties/readProperty";
 
 /**
@@ -21,20 +19,23 @@ export default function deserializeLegacyFile(buffer: ArrayBuffer): MapDocument 
     const jsonString = textDecoder.decode(buffer);
     const mapData = JSON.parse(jsonString) as LIMap;
 
-    // Convert Legacy Map
-    convertLegacyMap(mapData);
+    // Convert Legacy Map and collect any embedded assets.
+    const assets = convertLegacyMap(mapData);
 
     // Check for necessary migrations
     checkForMapMigrations(mapData);
 
-    return convertMapToDocument(mapData);
+    return {
+        ...convertMapToDocument(mapData),
+        assets: Object.fromEntries(assets.map(asset => [asset.id, asset]))
+    };
 }
 
 /**
  * Converts a legacy .LIM to .LIM2
  * @param mapData - .LIM Map Data
  */
-function convertLegacyMap(mapData: LIMap) {
+function convertLegacyMap(mapData: LIMap): MapAsset[] {
 
     // Check for .JSON file
     if ("objs" in mapData)
@@ -110,8 +111,7 @@ function convertLegacyMap(mapData: LIMap) {
         }
     }
 
-    // TODO: Return the assets instead of storing them locally
-    store.set(allAssetsAtom, allAssets);
+    return allAssets;
 }
 
 /**

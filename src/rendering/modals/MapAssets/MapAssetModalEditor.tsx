@@ -9,7 +9,8 @@ import AudioPlayer from "../../properties/util/AudioPlayer";
 import ReplaceAssetButton from "../../buttons/ReplaceAssetButton";
 import {downloadRawAsset} from "@editor/assets/downloadAsset";
 import {useAtomValue} from "jotai";
-import {assetsAtomFamily} from "@editor/assets/assetsStore";
+
+import {assetsAtomFamily} from "@editor/document/assets/useAsset";
 
 export interface MapAssetModalEditorProps {
     id: MaybeGUID;

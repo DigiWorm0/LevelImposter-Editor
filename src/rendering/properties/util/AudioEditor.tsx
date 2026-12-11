@@ -2,7 +2,8 @@ import React from "react";
 import LISound from "@/map-format/LISound";
 import AudioPlayer from "./AudioPlayer";
 import {useAtomValue} from "jotai";
-import {assetsAtomFamily} from "@editor/assets/assetsStore";
+
+import {assetsAtomFamily} from "@editor/document/assets/useAsset";
 
 interface AudioPlayerProps {
     title?: string;

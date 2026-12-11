@@ -4,7 +4,8 @@ import ImageUploadDetailsRow from "./ImageUploadDetailsRow";
 import useSprite from "../../canvas2/hooks/texture/useSprite";
 import dataSizeToString from "@shared/utils/dataSizeToString";
 import {useAtomValue} from "jotai";
-import {assetsAtomFamily} from "@editor/assets/assetsStore";
+
+import {assetsAtomFamily} from "@editor/document/assets/useAsset";
 
 export interface ImageUploadDetailsProps {
     assetID: MaybeGUID;

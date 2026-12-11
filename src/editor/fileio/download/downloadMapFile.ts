@@ -4,7 +4,6 @@ import {documentAtom, isDocSavedAtom} from "@editor/document/documentStore";
 import store from "@shared/store";
 import {downloadFileFromBlob} from "@editor/fileio/download/downloadFileFromURL";
 import serializeLIMFile from "@editor/fileio/serialization/serializeLIMFile";
-import convertDocumentToMap from "@editor/fileio/serialization/convertDocumentToMap";
 
 export const downloadMapFile = async (
     format: "signature" | "compressed" = "compressed"
@@ -13,15 +12,15 @@ export const downloadMapFile = async (
     trimUnusedAssets();
 
     // Serialize Map
-    const map = convertDocumentToMap(store.get(documentAtom));
+    const document = store.get(documentAtom);
     const mapData = format === "compressed"
-        ? await serializeCompressedLIMFile(map)
-        : await serializeLIMFile(map);
+        ? await serializeCompressedLIMFile(document)
+        : await serializeLIMFile(document);
 
     // Save File Blob
     const blob = new Blob([mapData], {type: "application/levelimposter.map"});
-    downloadFileFromBlob(blob, `${map.name}.lim2`);
+    downloadFileFromBlob(blob, `${document.name}.lim2`);
 
     // Set Saved
     store.set(isDocSavedAtom, true);
-}
+};

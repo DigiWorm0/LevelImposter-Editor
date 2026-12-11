@@ -4,7 +4,7 @@ import GUID, {MaybeGUID} from "../../../../shared/types/GUID";
 import MapAssetModalDropdown from "../MapAssetModalDropdown";
 import SoundAssetModalButton from "./SoundAssetModalButton";
 import {useAtomValue} from "jotai";
-import {allAssetsAtom} from "@editor/assets/assetsStore";
+import {docAssetsAtom} from "@editor/document/documentStore";
 
 export interface SoundAssetModalListProps {
     onClick: (id: GUID) => void;
@@ -12,7 +12,7 @@ export interface SoundAssetModalListProps {
 }
 
 export default function SoundAssetModalList(props: SoundAssetModalListProps) {
-    const allAssets = useAtomValue(allAssetsAtom);
+    const allAssets = Object.values(useAtomValue(docAssetsAtom));
 
     const soundAssets = allAssets?.filter(asset => asset.type.startsWith("audio/"));
     const hasSoundAssets = soundAssets && soundAssets.length > 0;

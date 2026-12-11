@@ -5,7 +5,8 @@ import GUID from "@shared/types/GUID";
 import {useTranslation} from "react-i18next";
 import {downloadAssetAsPNG} from "@editor/assets/downloadAsset";
 import {useAtomValue} from "jotai";
-import {assetsAtomFamily} from "@editor/assets/assetsStore";
+
+import {assetsAtomFamily} from "@editor/document/assets/useAsset";
 
 export interface SpriteDownloadPNGButtonProps {
     assetID: GUID | undefined;

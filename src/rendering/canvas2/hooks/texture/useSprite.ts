@@ -1,8 +1,8 @@
 import {atomFamily, unwrap} from "jotai/utils";
 import {MaybeGUID} from "@shared/types/GUID";
 import {atom, useAtomValue} from "jotai";
-import {assetsAtomFamily} from "@editor/assets/assetsStore";
 import {textureFromURLAtomFamily} from "@/rendering/canvas2/hooks/texture/useTextureFromURL";
+import {assetsAtomFamily} from "@editor/document/assets/useAsset";
 
 export const spriteAtomFamily = atomFamily((spriteID: MaybeGUID) => {
     return atom(async (get) => {

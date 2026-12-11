@@ -4,7 +4,7 @@ import React from "react";
 import GUID, {MaybeGUID} from "../../../../shared/types/GUID";
 import MapAssetModalDropdown from "../MapAssetModalDropdown";
 import {useAtomValue} from "jotai";
-import {allAssetsAtom} from "@editor/assets/assetsStore";
+import {docAssetsAtom} from "@editor/document/documentStore";
 
 export interface ImageAssetModalListProps {
     onClick: (id: GUID) => void;
@@ -12,7 +12,7 @@ export interface ImageAssetModalListProps {
 }
 
 export default function ImageAssetModalList(props: ImageAssetModalListProps) {
-    const allAssets = useAtomValue(allAssetsAtom);
+    const allAssets = Object.values(useAtomValue(docAssetsAtom));
 
     const imageAssets = allAssets?.filter(asset => asset.type.startsWith("image/"));
     const hasImageAssets = imageAssets && imageAssets.length > 0;

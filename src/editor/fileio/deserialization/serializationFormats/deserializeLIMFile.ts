@@ -1,10 +1,8 @@
 import LIMap from "@/map-format/LIMap";
 import GUID from "@shared/types/GUID";
 import parseAssetType from "../../../assets/parseAssetType";
-import store from "../../../../shared/store";
-import {allAssetsAtom, MapAsset} from "@editor/assets/assetsStore";
 import {convertMapToDocument} from "@editor/fileio/deserialization/migrations/convertMapToDocument";
-import {MapDocument} from "@editor/document/types/MapDocument";
+import {MapAsset, MapDocument} from "@editor/document/types/MapDocument";
 
 /**
  * Deserializes a .LIM2 file from an ArrayBuffer
@@ -61,7 +59,8 @@ export default function deserializeLIMFile(buffer: ArrayBuffer, hasSignature?: b
         position += assetLength;
     }
 
-    // TODO: Return the assets instead of storing them locally
-    store.set(allAssetsAtom, [...allAssets]);
-    return convertMapToDocument(mapData);
+    return {
+        ...convertMapToDocument(mapData),
+        assets: Object.fromEntries(allAssets.map(asset => [asset.id, asset]))
+    };
 }

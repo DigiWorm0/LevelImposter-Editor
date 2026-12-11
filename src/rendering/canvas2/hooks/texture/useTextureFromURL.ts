@@ -1,7 +1,6 @@
 import {Assets, Texture} from "pixi.js";
-import {docPropertiesAtom} from "@editor/document/documentStore";
+import {docAssetsAtom, docPropertiesAtom} from "@editor/document/documentStore";
 import cachedAtomFamily from "@shared/atomics/cachedAtomFamily";
-import {allAssetsAtom} from "@editor/assets/assetsStore";
 
 export const textureFromURLAtomFamily = cachedAtomFamily(async (url: string | undefined, get) => {
     try {
@@ -11,7 +10,8 @@ export const textureFromURLAtomFamily = cachedAtomFamily(async (url: string | un
 
         // DDS files need Pixi's DDS parser; the default texture parser
         // delegates to browser image decoding, which cannot decode DDS.
-        const mapAsset = get(allAssetsAtom).find(asset => asset.url === url);
+        const allAssets = Object.values(get(docAssetsAtom));
+        const mapAsset = allAssets.find(asset => asset.url === url);
         const isDDS = mapAsset?.type === "image/dds";
 
         // Load the asset from the URL

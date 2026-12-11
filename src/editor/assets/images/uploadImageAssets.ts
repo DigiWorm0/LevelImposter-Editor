@@ -4,9 +4,11 @@ import parseAssetType from "../parseAssetType";
 import {convertImageBlobToDDS} from "@editor/assets/dds/convertImageToDDS";
 import {SUPPORTED_IMAGE_TYPES} from "@editor/assets/images/supportedImageTypes";
 import {createAsset} from "@editor/assets/createAsset";
+import executeCommand from "@editor/history/executeCommand";
 import primaryStore from "@shared/store";
 import {settingsAtom} from "@editor/settings/settingsStore";
-import {MapAsset} from "@editor/assets/assetsStore";
+
+import {MapAsset} from "@editor/document/types/MapDocument";
 
 /**
  * Opens a file dialog to upload image files, processes them,
@@ -76,5 +78,5 @@ async function processImageFile(file: File) {
     }
 
     // Create the map asset
-    return createAsset(assetType, blob);
+    return executeCommand(createAsset(assetType, blob));
 }

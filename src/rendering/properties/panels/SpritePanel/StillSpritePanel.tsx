@@ -13,7 +13,8 @@ import SpriteConvertToDDSButton from "../../../buttons/SpriteConvertToDDSButton"
 import EditAnimationButton from "../../../buttons/EditAnimationButton";
 import {useAtomValue} from "jotai";
 import {selectedElementTypeAtom} from "@editor/selection/stores/elementSelectionStore";
-import {MapAsset} from "@editor/assets/assetsStore";
+
+import {MapAsset} from "@editor/document/types/MapDocument";
 
 const TYPE_BLACKLIST = [
     "util-player",

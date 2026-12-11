@@ -1,6 +1,5 @@
 import {EditorCommand} from "../history/executeCommand";
 import {MaybeGUID} from "@shared/types/GUID";
-import {deleteAsset} from "./deleteAsset";
 import {readProperty} from "@editor/document/properties/readProperty";
 
 // Return the number of references replaced by the last call to replaceMapAsset
@@ -46,6 +45,7 @@ export const replaceMapAsset = (
                 frame.spriteID = checkID(frame.spriteID) || frame.spriteID;
     }
 
-    // Delete old asset
-    deleteAsset(fromID);
+    // Remove the old asset from the document.
+    if (fromID)
+        delete map.assets[fromID];
 };

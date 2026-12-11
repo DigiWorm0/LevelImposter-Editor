@@ -2,7 +2,7 @@ import GUID from "@shared/types/GUID";
 import {EditorCommand} from "../../history/executeCommand";
 import store from "@shared/store";
 import {selectedElementIDAtom} from "../../selection/stores/elementSelectionStore";
-import {MapElement, Transform} from "@editor/document/types/MapDocument";
+import {Transform} from "@editor/document/types/MapDocument";
 
 export type TransformProperty = keyof Transform | "type" | "name";
 export type TransformPropertyValue<T extends TransformProperty> =

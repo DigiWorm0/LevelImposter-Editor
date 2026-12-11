@@ -1,22 +1,22 @@
 import {toUTF8} from "./toUTF8";
-import store from "../../../shared/store";
-import {allAssetsAtom} from "@editor/assets/assetsStore";
-import LIMap from "@/map-format/LIMap";
+import {MapDocument} from "@editor/document/types/MapDocument";
+import convertDocumentToMap from "@editor/fileio/serialization/convertDocumentToMap";
 
 /**
  * Serializes an LIMap to a LIM2 file format
- * @param map - The LIMap to serialize
+ * @param document - The LIMap to serialize
  * @returns A promise that resolves to the serialized LIM2 file as a Uint8Array
  */
-export default async function serializeLIMFile(map: LIMap): Promise<Uint8Array> {
-    const assets = store.get(allAssetsAtom); // TODO: Separate getter to get serializable assets
+export default async function serializeLIMFile(document: MapDocument): Promise<Uint8Array> {
 
     // Serialize JSON
-    const jsonString = toUTF8(JSON.stringify(map));
+    const jsonObject = convertDocumentToMap(document);
+    const jsonString = toUTF8(JSON.stringify(jsonObject));
     const jsonLength = jsonString.length;
 
     // Create Data Array
-    const dataSize = 4 + 4 + jsonLength + assets.reduce((acc, asset) => acc + 36 + 4 + asset.blob.size, 0);
+    const allAssets = Object.values(document.assets);
+    const dataSize = 4 + 4 + jsonLength + allAssets.reduce((acc, asset) => acc + 36 + 4 + asset.blob.size, 0);
     const rawData = new Uint8Array(dataSize);
     const dataView = new DataView(rawData.buffer);
     const textEncoder = new TextEncoder();
@@ -33,7 +33,7 @@ export default async function serializeLIMFile(map: LIMap): Promise<Uint8Array> 
 
     // Write Assets
     let offset = 8 + jsonLength;
-    for (const asset of assets) {
+    for (const asset of allAssets) {
 
         // Write Asset ID
         for (let i = 0; i < 36; i++)

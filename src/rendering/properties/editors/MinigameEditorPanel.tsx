@@ -7,8 +7,8 @@ import SpriteDownloadRawButton from "../../buttons/SpriteDownloadRawButton";
 import SpriteDownloadPNGButton from "../../buttons/SpriteDownloadPNGButton";
 import AnimatedCaretIcon from "../../utils/AnimatedCaretIcon";
 import LazyCollapse from "../util/LazyCollapse";
-import {MapAsset} from "@editor/assets/assetsStore";
 import {generateGUID} from "@/shared/types/GUID";
+import {MapAsset} from "@editor/document/types/MapDocument";
 
 interface MinigameEditorPanelProps {
     minigameType: string;

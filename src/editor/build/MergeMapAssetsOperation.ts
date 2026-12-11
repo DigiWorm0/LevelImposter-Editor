@@ -1,10 +1,11 @@
 import BuildOperationLog from "./BuildOperationLog";
 import GUID, {MaybeGUID} from "../../shared/types/GUID";
 import BuildOperation from "./BuildOperation";
-import {allAssetsAtom, MapAsset} from "../assets/assetsStore";
 import executeCommand from "../history/executeCommand";
 import {replaceMapAsset} from "@editor/assets/replaceMapAsset";
 import primaryStore from "@/shared/store";
+import {MapAsset} from "@editor/document/types/MapDocument";
+import {docAssetsAtom} from "@editor/document/documentStore";
 
 interface MergeCandidate {
     fromID: MaybeGUID;
@@ -68,7 +69,7 @@ const MergeMapAssetsOperation: BuildOperation = {
     async run() {
 
         // Get list of map assets
-        const allAssets = primaryStore.get(allAssetsAtom);
+        const allAssets = Object.values(primaryStore.get(docAssetsAtom));
         if (!allAssets)
             throw new Error("No map assets found");
 

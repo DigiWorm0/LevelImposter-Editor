@@ -7,6 +7,7 @@ export interface MapDocument {
 
     elements: Record<GUID, MapElement>;
     scenes: Record<GUID, MapScene>;
+    assets: Record<GUID, MapAsset>;
     properties: PropertiesTable;
 }
 
@@ -35,4 +36,11 @@ export interface MapScene {
     id: GUID;
     name: string;
     childrenIDs: GUID[];
+}
+
+export interface MapAsset {
+    id: GUID;
+    type: string;
+    url: string;
+    blob: Blob;
 }

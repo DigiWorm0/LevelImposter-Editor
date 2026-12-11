@@ -2,12 +2,12 @@ import BuildOperation from "./BuildOperation";
 import BuildOperationLog from "./BuildOperationLog";
 import {convertGIFAssetToSpriteAnim} from "@editor/assets/animations/convertGIFToSpriteAnimation";
 import store from "../../shared/store";
-import {allAssetsAtom} from "../assets/assetsStore";
+import {docAssetsAtom} from "@editor/document/documentStore";
 
 const ConvertToSpriteAnimOperation: BuildOperation = {
     async run() {
         // Get list of map assets
-        const allAssets = store.get(allAssetsAtom);
+        const allAssets = Object.values(store.get(docAssetsAtom));
         if (!allAssets)
             throw new Error("No map assets found");
 

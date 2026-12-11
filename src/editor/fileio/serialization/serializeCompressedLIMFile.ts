@@ -1,21 +1,22 @@
 import GUID from "@shared/types/GUID";
 import {zip} from "fflate";
-import store from "../../../shared/store";
-import {allAssetsAtom} from "@editor/assets/assetsStore";
 import {toUTF8} from "@editor/fileio/serialization/toUTF8";
-import LIMap from "@/map-format/LIMap";
+import {MapDocument} from "@editor/document/types/MapDocument";
+import convertDocumentToMap from "@editor/fileio/serialization/convertDocumentToMap";
 
-export default async function serializeCompressedLIMFile(map: LIMap): Promise<Uint8Array> {
+export default async function serializeCompressedLIMFile(document: MapDocument): Promise<Uint8Array> {
+
     // Serialize JSON
-    const jsonString = toUTF8(JSON.stringify(map));
+    const jsonObject = convertDocumentToMap(document);
+    const jsonString = toUTF8(JSON.stringify(jsonObject));
     const jsonData = new Uint8Array(jsonString.length);
     const textEncoder = new TextEncoder();
     textEncoder.encodeInto(jsonString, jsonData);
 
     // Serialize Assets
-    const assets = store.get(allAssetsAtom); // TODO: Separate getter to get serializable assets
     const serializableAssets: Record<GUID, Uint8Array> = {};
-    for (const asset of assets) {
+    const allAssets = Object.values(document.assets);
+    for (const asset of allAssets) {
         const arrayBuffer = await asset.blob.arrayBuffer();
         serializableAssets[asset.id] = new Uint8Array(arrayBuffer);
     }
